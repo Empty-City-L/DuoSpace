@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>今晚的星星分你一半 · 星夜密语</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  color:#e6e4ff;
+  background:linear-gradient(180deg,#070b26 0%,#121a45 55%,#232a5e 100%);
+  overflow-x:hidden;
+}
+/* ---------- 星空 ---------- */
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
+.moon{position:fixed;top:7%;right:9%;width:64px;height:64px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fffdf0,#f3e7ae 60%,#e0cd7e);
+  box-shadow:0 0 70px rgba(243,231,174,.5);opacity:.95;z-index:0;pointer-events:none}
+.shoot{position:fixed;width:140px;height:2px;border-radius:2px;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,.95),transparent);
+  animation:shoot 9s ease-in infinite}
+.shoot.s2{animation-delay:4.5s;animation-duration:11s}
+@keyframes shoot{
+  0%{transform:translate(0,0) rotate(32deg);opacity:0}
+  6%{opacity:1}
+  20%{transform:translate(-46vw,29vw) rotate(32deg);opacity:0}
+  100%{transform:translate(-46vw,29vw) rotate(32deg);opacity:0}
+}
+
+/* ---------- 场景 ---------- */
+.scene{position:relative;z-index:1;min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.head{text-align:center;margin-bottom:36px}
+.eyebrow{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:12px;
+  letter-spacing:6px;color:#8f9bff;text-transform:uppercase}
+.head h1{font-size:clamp(20px,4.5vw,28px);font-weight:600;color:#e8e6ff;letter-spacing:3px;margin-top:10px}
+
+/* ---------- 信封 ---------- */
+.envelope{
+  --w:min(84vw,380px);
+  width:var(--w);height:calc(var(--w)*.66);
+  position:relative;cursor:pointer;outline:none;perspective:1000px;
+  transition:transform .4s cubic-bezier(.2,.8,.3,1);
+}
+.envelope:not(.opening):hover{transform:translateY(-6px)}
+.env-back{position:absolute;inset:0;z-index:1;
+  background:linear-gradient(165deg,#333e7e,#272f63);
+  box-shadow:0 0 0 1px rgba(90,110,220,.45),0 0 46px rgba(90,110,255,.14);
+  animation:glow 5s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 1px rgba(90,110,220,.45),0 0 40px rgba(90,110,255,.12)}
+  50%{box-shadow:0 0 0 1px rgba(120,140,255,.6),0 0 64px rgba(90,110,255,.3)}}
+.tri{position:absolute;inset:0;z-index:3;filter:drop-shadow(0 1px 0 rgba(150,165,255,.12))}
+.tri-l{clip-path:polygon(0 0,50% 48%,0 100%);background:linear-gradient(205deg,#3b4688,#303a76)}
+.tri-r{clip-path:polygon(100% 0,50% 48%,100% 100%);background:linear-gradient(155deg,#2f3a78,#2a336a)}
+.tri-b{clip-path:polygon(0 100%,50% 48%,100% 100%);background:linear-gradient(180deg,#2c3670,#252c5e)}
+.front-note{position:absolute;left:7%;bottom:9%;z-index:4;font-size:11px;
+  letter-spacing:2px;color:rgba(190,200,255,.55);line-height:1.9}
+.env-flap{
+  position:absolute;top:0;left:0;width:100%;height:48%;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  background:#4a55a0;
+  transform-origin:50% 0;
+  transition:transform .65s cubic-bezier(.7,0,.25,1);
+  z-index:4;
+}
+.env-flap svg{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.env-flap::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,#37427f,#2a3368);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.env-flap svg{z-index:1;position:absolute;inset:0;width:100%;height:100%}
+.opening .env-flap{transform:rotateX(180deg)}
+.flap-back .env-flap{z-index:1}
+.seal{
+  position:absolute;left:50%;top:48%;z-index:6;
+  width:52px;height:52px;border-radius:50%;
+  transform:translate(-50%,-50%);
+  display:grid;place-items:center;
+  font-size:20px;color:#7a6a1f;
+  background:radial-gradient(circle at 35% 30%,#fffbe0,#f0dc8e 60%,#d9be5c);
+  box-shadow:0 0 22px rgba(240,220,140,.8),inset 0 -3px 6px rgba(90,70,10,.35);
+  transition:transform .45s ease,opacity .45s;
+}
+.opening .seal{transform:translate(-50%,-50%) scale(0) rotate(30deg);opacity:0}
+
+/* ---------- 信纸 ---------- */
+.letter{
+  position:absolute;left:5%;bottom:3%;width:90%;height:94%;
+  z-index:2;background:#1e2450;border-radius:6px;
+  box-shadow:0 0 0 1px rgba(140,150,255,.35),0 10px 40px rgba(90,110,255,.25);
+  transition:transform .95s cubic-bezier(.22,.85,.25,1);
+}
+.letter-up .letter{transform:translateY(-74%);cursor:pointer}
+.letter-preview{height:100%;padding:9% 8%;display:flex;flex-direction:column}
+.lp-dear{font-size:15px;font-weight:600;color:#e8e6ff;letter-spacing:2px}
+.lp-line{height:7px;border-radius:4px;background:rgba(140,150,255,.2);width:82%;margin:9px 0}
+.lp-line.short{width:46%}
+.chip{margin-top:auto;align-self:center;font-size:12px;letter-spacing:2px;
+  padding:7px 18px;border:1px solid #6f7dd8;border-radius:999px;color:#c3ccff;
+  background:rgba(30,36,80,.6);opacity:0;transition:opacity .5s .3s}
+.letter-up .chip{opacity:1}
+
+/* ---------- 提示 ---------- */
+.hint{margin-top:28px;font-size:13px;letter-spacing:4px;color:#8f9bff;
+  animation:pulse 2.6s ease-in-out infinite;transition:opacity .4s}
+@keyframes pulse{50%{opacity:.4}}
+.envelope.opening + .hint{opacity:0}
+
+/* ---------- 全文弹层 ---------- */
+.overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;
+  background:rgba(4,7,26,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  opacity:0;pointer-events:none;transition:opacity .5s}
+.overlay.show{opacity:1;pointer-events:auto}
+.paper{width:min(560px,94vw);max-height:min(80vh,780px);overflow-y:auto;
+  background:#1b2148;border:1px solid rgba(140,150,255,.35);border-radius:14px;
+  padding:clamp(30px,7vw,56px) clamp(24px,6vw,50px);
+  box-shadow:0 0 70px rgba(90,110,255,.25),0 30px 60px rgba(0,0,10,.5);
+  transform:translateY(26px) scale(.96);transition:transform .55s cubic-bezier(.2,.85,.25,1)}
+.overlay.show .paper{transform:none}
+.paper::-webkit-scrollbar{width:5px}
+.paper::-webkit-scrollbar-thumb{background:#3a4585;border-radius:4px}
+.p-date{text-align:center;font-size:12px;letter-spacing:4px;color:#8f9bff}
+.p-div{text-align:center;color:#aeb8ff;letter-spacing:8px;margin:10px 0 6px;font-size:13px}
+.paper h2{text-align:center;font-size:22px;color:#e8e6ff;letter-spacing:3px;margin-bottom:22px;font-weight:600}
+.paper p{line-height:2.1;color:#dcdaF5;font-size:15px;margin:10px 0;text-indent:2em}
+.paper .salut{font-weight:600;text-indent:0;letter-spacing:2px}
+.sign{text-align:right;margin-top:26px}
+.sign-name{font-size:16px;font-weight:600;color:#c3ccff;text-indent:0}
+.sign-date{font-size:12px;color:#8f9bff;text-indent:0;margin-top:4px;letter-spacing:1px}
+.btns{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.btn{font-family:inherit;font-size:13px;letter-spacing:2px;padding:10px 24px;border-radius:999px;
+  border:1px solid #6f7dd8;background:transparent;color:#c3ccff;cursor:pointer;transition:.25s}
+.btn:hover{background:#5a68c9;border-color:#5a68c9;color:#fff}
+.btn-solid{background:#5a68c9;border-color:#5a68c9;color:#fff}
+.btn-solid:hover{background:#4a56b5}
+.burst{position:fixed;z-index:60;pointer-events:none;font-size:15px;color:#ffe9a0}
+@media (max-width:420px){.seal{width:44px;height:44px;font-size:17px}.moon{width:50px;height:50px}}
+@media (prefers-reduced-motion:reduce){.shoot{display:none}}
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+<div class="moon" aria-hidden="true"></div>
+<div class="shoot" aria-hidden="true" style="top:16%;right:-6%"></div>
+<div class="shoot s2" aria-hidden="true" style="top:30%;right:10%"></div>
+
+<main class="scene">
+  <header class="head">
+    <p class="eyebrow">Midnight Mail</p>
+    <h1>今晚的星星，分你一半</h1>
+  </header>
+
+  <div class="envelope" id="env" role="button" tabindex="0" aria-label="点击拆开信封">
+    <div class="env-back"></div>
+
+    <div class="letter" id="letter">
+      <div class="letter-preview">
+        <p class="lp-dear">亲爱的：</p>
+        <i class="lp-line"></i><i class="lp-line"></i><i class="lp-line short"></i>
+        <span class="chip">✦ 拆开星光</span>
+      </div>
+    </div>
+
+    <div class="tri tri-l"></div>
+    <div class="tri tri-r"></div>
+    <div class="tri tri-b"></div>
+
+    <div class="env-flap">
+      <svg viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points="12,10 30,22 52,8 70,26 88,14" fill="none" stroke="rgba(170,182,255,.55)" stroke-width=".8" stroke-dasharray="2 2"/>
+        <g fill="#dfe4ff">
+          <circle cx="12" cy="10" r="1.6"/><circle cx="30" cy="22" r="1.1"/>
+          <circle cx="52" cy="8" r="2"/><circle cx="70" cy="26" r="1.3"/><circle cx="88" cy="14" r="1.7"/>
+        </g>
+      </svg>
+    </div>
+    <div class="front-note">收件人：地球上的你<br>寄件人：银河系的我</div>
+    <div class="seal" id="seal">☾</div>
+  </div>
+
+  <p class="hint">对着星星许愿 · 然后拆开它</p>
+</main>
+
+<!-- ✏️ 全文弹层：修改情书内容只需改这一段 -->
+<div class="overlay" id="overlay">
+  <article class="paper">
+    <p class="p-date">今夜 · 星光很亮</p>
+    <p class="p-div">· ✦ ·</p>
+    <h2>今晚的星星，分你一半</h2>
+    <p class="salut">亲爱的：</p>
+    <p>见信如晤。</p>
+    <p>今晚的星星很亮。我数到第四十三颗的时候，忽然明白了一件事：原来想念是有重量的——不然心口这里，为什么总是沉沉的、又暖暖的。</p>
+    <p>人们说，我们看见的星光，其实来自很多年以前。那么此刻我心里的光，大概也会穿过漫长的距离，在某个瞬间，轻轻落在你身上。</p>
+    <p>如果思念可以打包寄出，我大概已经给你寄出了一整条银河。</p>
+    <p>快抬头，别错过今晚的月亮——那是我托它照看你的。</p>
+    <div class="sign">
+      <p class="sign-name">—— 在地球这一端想你的人</p>
+      <p class="sign-date">写于某个星光很亮的夜晚</p>
+    </div>
+    <div class="btns">
+      <button class="btn" id="closeBtn">收起信纸</button>
+      <button class="btn btn-solid" id="replayBtn">再拆一次</button>
+    </div>
+  </article>
+</div>
+
+<script>
+(function(){
+  var env=document.getElementById('env');
+  var letter=document.getElementById('letter');
+  var overlay=document.getElementById('overlay');
+  var seal=document.getElementById('seal');
+  var opened=false;
+
+  /* 生成星星 */
+  var layer=document.getElementById('stars');
+  for(var i=0;i<70;i++){
+    var s=document.createElement('i');
+    s.className='star';
+    var sz=Math.random()<.8?(1+Math.random()*1.6):(2.4+Math.random()*1.6);
+    s.style.width=sz+'px';s.style.height=sz+'px';
+    s.style.left=(Math.random()*100)+'vw';
+    s.style.top=(Math.random()*100)+'vh';
+    s.style.animationDuration=(2+Math.random()*4)+'s';
+    s.style.animationDelay=(-Math.random()*6)+'s';
+    layer.appendChild(s);
+  }
+
+  /* 拆封时的星光迸溅 */
+  function burst(x,y){
+    for(var i=0;i<12;i++){
+      var b=document.createElement('i');
+      b.className='burst';b.textContent=Math.random()<.5?'✦':'✧';
+      b.style.left=x+'px';b.style.top=y+'px';
+      var ang=Math.PI*2*i/12+Math.random()*.5;
+      var dist=60+Math.random()*80;
+      var dx=Math.cos(ang)*dist,dy=Math.sin(ang)*dist-40;
+      b.animate([
+        {transform:'translate(-50%,-50%) scale(.3)',opacity:1},
+        {transform:'translate(-50%,-50%) translate('+dx+'px,'+dy+'px) scale(1.1)',opacity:0}
+      ],{duration:800+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=function(){b.remove()};
+      document.body.appendChild(b);
+    }
+  }
+
+  env.addEventListener('click',function(){
+    if(opened||overlay.classList.contains('show'))return;
+    opened=true;
+    env.classList.add('opening');
+    var r=seal.getBoundingClientRect();
+    burst(r.left+r.width/2,r.top+r.height/2);
+    setTimeout(function(){env.classList.add('flap-back')},320);
+    setTimeout(function(){env.classList.add('letter-up')},620);
+  });
+
+  letter.addEventListener('click',function(e){
+    if(!env.classList.contains('letter-up'))return;
+    e.stopPropagation();
+    overlay.classList.add('show');
+  });
+
+  overlay.addEventListener('click',function(e){
+    if(e.target===overlay)overlay.classList.remove('show');
+  });
+  document.getElementById('closeBtn').addEventListener('click',function(){
+    overlay.classList.remove('show');
+  });
+  document.getElementById('replayBtn').addEventListener('click',function(){
+    overlay.classList.remove('show');
+    env.classList.remove('letter-up');
+    setTimeout(function(){
+      env.classList.remove('opening','flap-back');
+      opened=false;
+    },520);
+  });
+})();
+</script>
+</body>
+</html>

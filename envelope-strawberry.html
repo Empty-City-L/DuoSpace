@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>草莓味甜心 · 粉色信封</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  color:#a04a68;
+  background:
+    radial-gradient(900px 600px at 85% -5%,#fff 0%,transparent 55%),
+    radial-gradient(rgba(255,150,180,.14) 2px,transparent 2.5px),
+    linear-gradient(180deg,#fff0f4 0%,#ffdfe9 100%);
+  background-size:auto,26px 26px,auto;
+  overflow-x:hidden;
+}
+/* 漂浮的草莓与爱心 */
+#floats{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fh{position:absolute;top:-9vh;font-size:15px;
+  animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx,4vw),115vh,0) rotate(340deg)}}
+
+/* ---------- 场景 ---------- */
+.scene{position:relative;z-index:1;min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.head{text-align:center;margin-bottom:34px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:5px;color:#f06a92;text-transform:uppercase}
+.head h1{font-size:clamp(21px,4.8vw,30px);font-weight:700;color:#e0558a;letter-spacing:2px;margin-top:10px}
+
+/* ---------- 信封 ---------- */
+.envelope{
+  --w:min(84vw,380px);
+  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8-5.2-8-11a4.7 4.7 0 0 1 8-3.2A4.7 4.7 0 0 1 20 10c0 5.8-8 11-8 11z' fill='%23ffffff' fill-opacity='0.38'/%3E%3C/svg%3E");
+  width:var(--w);height:calc(var(--w)*.66);
+  position:relative;cursor:pointer;outline:none;perspective:1000px;
+  filter:drop-shadow(0 24px 30px rgba(240,100,150,.3));
+  animation:wob 3.8s ease-in-out infinite;
+}
+@keyframes wob{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+.envelope.opening{animation:none}
+.env-back{position:absolute;inset:0;z-index:1;
+  background:var(--pattern),linear-gradient(165deg,#ffcbd8,#ffabc0)}
+.tri{position:absolute;inset:0;z-index:3;filter:drop-shadow(0 1px 0 rgba(255,255,255,.3))}
+.tri-l{clip-path:polygon(0 0,50% 48%,0 100%);
+  background:var(--pattern),linear-gradient(205deg,#ffd2de,#ffbccd)}
+.tri-r{clip-path:polygon(100% 0,50% 48%,100% 100%);
+  background:var(--pattern),linear-gradient(155deg,#ffbccd,#ffadc2)}
+.tri-b{clip-path:polygon(0 100%,50% 48%,100% 100%);
+  background:var(--pattern),linear-gradient(180deg,#ffabc0,#ff9ab3)}
+.front-note{position:absolute;left:7%;bottom:9%;z-index:4;font-size:11px;font-weight:500;
+  letter-spacing:2px;color:rgba(255,240,245,.9)}
+.env-flap{
+  position:absolute;top:0;left:0;width:100%;height:48%;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  background:#fff3f7;
+  transform-origin:50% 0;
+  transition:transform .55s cubic-bezier(.34,1.35,.5,1);
+  z-index:4;
+}
+.env-flap::before{content:"";position:absolute;inset:0;
+  background:var(--pattern),linear-gradient(180deg,#ffcbd8,#ffabc0);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.opening .env-flap{transform:rotateX(180deg)}
+.flap-back .env-flap{z-index:1}
+
+/* ---------- 蝴蝶结封缄 ---------- */
+.seal{
+  position:absolute;left:50%;top:48%;z-index:6;
+  width:72px;height:44px;
+  transform:translate(-50%,-50%);
+  transition:transform .4s cubic-bezier(.5,-.5,.6,1),opacity .4s;
+}
+.bow-loop{position:absolute;top:7px;width:28px;height:20px;
+  background:radial-gradient(circle at 40% 30%,#ff9fb8,#f2739d);
+  border:2px solid #fff;
+  box-shadow:0 2px 6px rgba(220,80,140,.35)}
+.bow-loop.l{left:1px;border-radius:80% 20% 20% 80%/85% 35% 35% 85%;transform:rotate(-14deg)}
+.bow-loop.r{right:1px;border-radius:20% 80% 80% 20%/35% 85% 85% 35%;transform:rotate(14deg)}
+.bow-tail{position:absolute;bottom:2px;width:10px;height:15px;
+  background:linear-gradient(#f2739d,#e25e8c);border-radius:0 0 50% 50%;
+  box-shadow:0 2px 4px rgba(220,80,140,.3)}
+.bow-tail.l{left:24px;transform:rotate(10deg)}
+.bow-tail.r{right:24px;transform:rotate(-10deg)}
+.bow-knot{position:absolute;left:50%;top:8px;transform:translateX(-50%);
+  width:20px;height:17px;border-radius:5px;
+  background:linear-gradient(#ff9fb8,#ee6f9c);
+  border:2px solid #fff;
+  box-shadow:0 3px 8px rgba(220,80,140,.4);
+  display:grid;place-items:center;font-size:10px;color:#fff}
+.opening .seal{transform:translate(-50%,-50%) scale(0) rotate(60deg);opacity:0}
+
+/* ---------- 信纸 ---------- */
+.letter{
+  position:absolute;left:5%;bottom:3%;width:90%;height:94%;
+  z-index:2;background:#fffafc;border-radius:8px;
+  box-shadow:0 -4px 18px rgba(240,100,150,.2);
+  transition:transform .8s cubic-bezier(.34,1.2,.4,1);
+}
+.letter-up .letter{transform:translateY(-74%);cursor:pointer}
+.letter-preview{height:100%;padding:9% 8%;display:flex;flex-direction:column}
+.lp-dear{font-size:15px;font-weight:700;color:#e0558a}
+.lp-line{height:7px;border-radius:4px;background:#ffe3ec;width:82%;margin:9px 0}
+.lp-line.short{width:46%}
+.chip{margin-top:auto;align-self:center;font-size:12px;font-weight:500;
+  padding:7px 18px;border:2px solid #ffc9d8;border-radius:999px;color:#e0558a;
+  background:#fff;opacity:0;transition:opacity .5s .25s}
+.letter-up .chip{opacity:1}
+
+/* ---------- 提示 ---------- */
+.hint{margin-top:26px;font-size:13px;font-weight:500;letter-spacing:2px;color:#f06a92;
+  animation:pulse 2.2s ease-in-out infinite;transition:opacity .4s}
+@keyframes pulse{50%{opacity:.4}}
+.envelope.opening + .hint{opacity:0}
+
+/* ---------- 全文弹层 ---------- */
+.overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;
+  background:rgba(224,85,138,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  opacity:0;pointer-events:none;transition:opacity .45s}
+.overlay.show{opacity:1;pointer-events:auto}
+.paper{width:min(560px,94vw);max-height:min(80vh,780px);overflow-y:auto;
+  background:#fffafc;border:2px dashed #ffc9d8;border-radius:18px;
+  padding:clamp(30px,7vw,54px) clamp(24px,6vw,48px);
+  box-shadow:0 30px 80px rgba(224,85,138,.35);
+  transform:translateY(26px) scale(.96);transition:transform .5s cubic-bezier(.34,1.2,.4,1)}
+.overlay.show .paper{transform:none}
+.paper::-webkit-scrollbar{width:5px}
+.paper::-webkit-scrollbar-thumb{background:#ffd0dc;border-radius:4px}
+.p-date{text-align:center;font-size:12px;font-weight:700;letter-spacing:4px;color:#f06a92}
+.p-div{text-align:center;color:#ffb0c6;letter-spacing:8px;margin:8px 0 6px;font-size:13px}
+.paper h2{text-align:center;font-size:24px;color:#e0558a;letter-spacing:2px;
+  margin-bottom:20px;font-weight:700}
+.paper .body{font-family:"Ma Shan Zheng","Noto Sans SC",sans-serif}
+.paper .body p{line-height:2.1;color:#8a4a62;font-size:19px;margin:12px 0;text-indent:2em}
+.paper .salut{font-weight:700;text-indent:0;font-size:21px !important}
+.sign{text-align:right;margin-top:24px}
+.sign-name{font-family:"Ma Shan Zheng","Noto Sans SC",sans-serif;font-size:22px;
+  font-weight:400;color:#e0558a;text-indent:0}
+.sign-date{font-size:12px;color:#f06a92;text-indent:0;margin-top:4px;letter-spacing:1px}
+.btns{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.btn{font-family:inherit;font-size:13px;font-weight:500;letter-spacing:2px;padding:10px 24px;
+  border-radius:999px;border:2px solid #ff9fb8;background:transparent;color:#e0558a;
+  cursor:pointer;transition:.25s}
+.btn:hover{background:#ff9fb8;color:#fff}
+.btn-solid{background:#ff9fb8;color:#fff}
+.btn-solid:hover{background:#f2739d;border-color:#f2739d}
+.burst{position:fixed;z-index:60;pointer-events:none;font-size:17px}
+@media (max-width:420px){
+  .seal{width:60px;height:38px}
+  .bow-loop{width:23px;height:17px}
+  .bow-knot{width:17px;height:15px}
+}
+@media (prefers-reduced-motion:reduce){.fh{display:none}.envelope{animation:none}}
+</style>
+</head>
+<body>
+<div id="floats" aria-hidden="true"></div>
+
+<main class="scene">
+  <header class="head">
+    <p class="eyebrow">Strawberry Mail</p>
+    <h1>叮咚！草莓味甜心请查收 🍓</h1>
+  </header>
+
+  <div class="envelope" id="env" role="button" tabindex="0" aria-label="点击拆开信封">
+    <div class="env-back"></div>
+
+    <div class="letter" id="letter">
+      <div class="letter-preview">
+        <p class="lp-dear">叮咚！你的甜心已送达：</p>
+        <i class="lp-line"></i><i class="lp-line"></i><i class="lp-line short"></i>
+        <span class="chip">点我签收这份甜 ♥</span>
+      </div>
+    </div>
+
+    <div class="tri tri-l"></div>
+    <div class="tri tri-r"></div>
+    <div class="tri tri-b"></div>
+
+    <div class="env-flap"></div>
+    <div class="front-note">收件人：全宇宙最可爱的你</div>
+    <div class="seal" id="seal">
+      <span class="bow-loop l"></span>
+      <span class="bow-loop r"></span>
+      <span class="bow-tail l"></span>
+      <span class="bow-tail r"></span>
+      <span class="bow-knot">♥</span>
+    </div>
+  </div>
+
+  <p class="hint">解开蝴蝶结 · 甜甜预警 ⚠️</p>
+</main>
+
+<!-- ✏️ 全文弹层：修改情书内容只需改这一段 -->
+<div class="overlay" id="overlay">
+  <article class="paper">
+    <p class="p-date">今日 · 草莓速递</p>
+    <p class="p-div">· 🍓 ·</p>
+    <h2>STRAWBERRY SWEET MAIL</h2>
+    <div class="body">
+      <p class="salut">嘿！草莓味的小朋友：</p>
+      <p>叮咚——你的限定甜心已送达，请查收！</p>
+      <p>据不完全统计，你最近可爱得有点过分：笑一下甜度超标，皱一下眉我心跳漏拍，连生气的样子都让人想抱抱。请问你对本人做了什么？</p>
+      <p>温馨提示：本人已对你产生严重依赖，症状包括但不限于——看到什么都想分享给你，吃到好吃的想留一半，以及睡前必须和你说晚安。</p>
+      <p>以上病症无药可医，唯一的处方是：你也在乎我。</p>
+      <div class="sign">
+        <p class="sign-name">—— 你的草莓味心动 🍓</p>
+        <p class="sign-date">附：签收成功，请回复一个抱抱</p>
+      </div>
+    </div>
+    <div class="btns">
+      <button class="btn" id="closeBtn">收起信纸</button>
+      <button class="btn btn-solid" id="replayBtn">再拆一次</button>
+    </div>
+  </article>
+</div>
+
+<script>
+(function(){
+  var env=document.getElementById('env');
+  var letter=document.getElementById('letter');
+  var overlay=document.getElementById('overlay');
+  var seal=document.getElementById('seal');
+  var opened=false;
+  var glyphs=['🍓','♥','💗','✨'];
+  var colors=['#f06a92','#ff9fb8','#ffb0c6','#ffc46b'];
+
+  /* 漂浮的草莓与爱心 */
+  var layer=document.getElementById('floats');
+  for(var i=0;i<12;i++){
+    var p=document.createElement('i');
+    p.className='fh';
+    p.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];
+    p.style.left=(Math.random()*100)+'vw';
+    p.style.fontSize=(11+Math.random()*12)+'px';
+    p.style.color=colors[Math.floor(Math.random()*colors.length)];
+    p.style.setProperty('--dx',(Math.random()*14-7)+'vw');
+    p.style.animationDuration=(10+Math.random()*10)+'s';
+    p.style.animationDelay=(-Math.random()*20)+'s';
+    p.style.opacity=(.4+Math.random()*.4);
+    layer.appendChild(p);
+  }
+
+  /* 拆封时的草莓糖果迸溅 */
+  function burst(x,y){
+    for(var i=0;i<14;i++){
+      var s=document.createElement('i');
+      s.className='burst';
+      s.textContent=glyphs[i%glyphs.length];
+      s.style.color=colors[i%colors.length];
+      s.style.left=x+'px';s.style.top=y+'px';
+      var ang=Math.PI*2*i/14+Math.random()*.5;
+      var dist=65+Math.random()*85;
+      var dx=Math.cos(ang)*dist,dy=Math.sin(ang)*dist-45;
+      s.animate([
+        {transform:'translate(-50%,-50%) scale(.3)',opacity:1},
+        {transform:'translate(-50%,-50%) translate('+dx+'px,'+dy+'px) scale(1.2)',opacity:0}
+      ],{duration:750+Math.random()*600,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=function(){s.remove()};
+      document.body.appendChild(s);
+    }
+  }
+
+  env.addEventListener('click',function(){
+    if(opened||overlay.classList.contains('show'))return;
+    opened=true;
+    env.classList.add('opening');
+    var r=seal.getBoundingClientRect();
+    burst(r.left+r.width/2,r.top+r.height/2);
+    setTimeout(function(){env.classList.add('flap-back')},260);
+    setTimeout(function(){env.classList.add('letter-up')},500);
+  });
+
+  letter.addEventListener('click',function(e){
+    if(!env.classList.contains('letter-up'))return;
+    e.stopPropagation();
+    overlay.classList.add('show');
+  });
+
+  overlay.addEventListener('click',function(e){
+    if(e.target===overlay)overlay.classList.remove('show');
+  });
+  document.getElementById('closeBtn').addEventListener('click',function(){
+    overlay.classList.remove('show');
+  });
+  document.getElementById('replayBtn').addEventListener('click',function(){
+    overlay.classList.remove('show');
+    env.classList.remove('letter-up');
+    setTimeout(function(){
+      env.classList.remove('opening','flap-back');
+      opened=false;
+    },450);
+  });
+})();
+</script>
+</body>
+</html>
