@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">小宇宙</string>
+    <string name="loading">正在打开我们的小宇宙…</string>
+    <string name="error_title">网络好像走丢了</string>
+    <string name="error_detail">检查一下网络，或者稍后再试</string>
+    <string name="retry">再试一次</string>
+    <string name="pick_image">选择照片</string>
+</resources>

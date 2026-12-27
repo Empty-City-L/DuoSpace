@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffeef5" />
+  <title>小宇宙 · 液态玻璃预览</title>
+  <link rel="stylesheet" href="preview.css" />
+</head>
+<body data-style="a">
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.4 12 4l8 6.4V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.2" y="4.5" width="17.6" height="15" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="9.5" r="1.6" fill="currentColor"/><path d="m4.5 17 4.8-4.6 3.5 3.2 2.8-2.4 4 3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-date" viewBox="0 0 24 24"><path d="M12 20s-7.2-4.4-7.2-9.4A4.1 4.1 0 0 1 12 7.5a4.1 4.1 0 0 1 7.2 3.1C19.2 15.6 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10.2v3.4M10.3 11.9h3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 11.5a7.2 7.2 0 0 1-7.2 7.2H8.2L4 21l.9-4.2A7.2 7.2 0 1 1 20 11.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 0 0 .06-.94 7.07 7.07 0 0 0-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.62l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.59.24-1.13.56-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.86a.5.5 0 0 0 .12.62l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.62l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.38 1.04.7 1.63.94l.36 2.54c.04.24.25.42.5.42h3.84c.25 0 .46-.18.5-.42l.36-2.54c.59-.24 1.13-.56 1.63-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.62l-2.03-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v8A2.5 2.5 0 0 0 6.5 17H8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M5 8.5h2.2L9 6h6l1.8 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18v-8A1.5 1.5 0 0 1 5 8.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.1" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4.2 4.2 8.8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.3 10V7.8a3.7 3.7 0 0 1 7.4 0V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.6-4.6-7.6-10A4.4 4.4 0 0 1 12 7.1 4.4 4.4 0 0 1 19.6 10c0 5.4-7.6 10-7.6 10Z" fill="currentColor"/></symbol>
+  </svg>
+
+  <div class="preview-shell">
+    <header class="preview-head">
+      <a class="preview-brand" href="index.html">
+        <span class="brand-heart">♥</span>
+        <span>小宇宙 <em>· 液态玻璃预览</em></span>
+      </a>
+      <div class="style-switch" role="group" aria-label="切换玻璃风格">
+        <button class="style-pill" data-style-set="a">A · 极光液态</button>
+        <button class="style-pill" data-style-set="b">B · 柔雾玻璃</button>
+      </div>
+      <a class="preview-back" href="index.html">对比页</a>
+    </header>
+
+    <div class="stage">
+      <aside class="side side-left">
+        <p class="side-kicker">DESIGN PREVIEW</p>
+        <h1>液态玻璃<br /><span>两种手感</span></h1>
+        <p class="side-copy">同一套布局，只改变玻璃的透明度、模糊强度和高光。两套都遵守同一条规则：玻璃只出现在导航、卡片、弹窗和登录页。</p>
+        <dl class="side-list">
+          <div><dt>玻璃</dt><dd>导航栏、信息卡片、弹窗、登录卡</dd></div>
+          <div><dt>非玻璃</dt><dd>正文、输入框、列表、设置项</dd></div>
+          <div><dt>背景</dt><dd>极光渐变 + 柔光球 + 细颗粒</dd></div>
+        </dl>
+        <p class="side-tip">点击底部导航、照片、按钮都可以交互。</p>
+      </aside>
+
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="screen" id="screen">
+            <div class="wallpaper" aria-hidden="true">
+              <span class="blob blob-a"></span>
+              <span class="blob blob-b"></span>
+              <span class="blob blob-c"></span>
+              <span class="blob blob-d"></span>
+              <span class="blob blob-e"></span>
+              <span class="blob blob-f"></span>
+              <span class="bokeh bokeh-b1"></span>
+              <span class="bokeh bokeh-b2"></span>
+              <span class="bokeh bokeh-b3"></span>
+              <span class="bokeh bokeh-b4"></span>
+              <span class="bokeh bokeh-ring"></span>
+              <div class="petals" id="petals"></div>
+              <span class="grain"></span>
+            </div>
+
+            <div class="statusbar">
+              <span class="status-time">23:58</span>
+              <span class="status-icons" aria-hidden="true">
+                <span class="signal"><i></i><i></i><i></i><i></i></span>
+                <span class="wifi"></span>
+                <span class="battery"><i></i></span>
+              </span>
+            </div>
+
+            <main class="viewport" id="viewport">
+              <!-- 首页 -->
+              <section class="page active" data-page="home">
+                <header class="topbar glass">
+                  <div class="brand">
+                    <span class="brand-badge"><svg class="icon"><use href="#i-heart"></use></svg></span>
+                    <div class="brand-text">
+                      <strong>小满与阿柚的秘密基地</strong>
+                      <small>TOGETHER SINCE 2023.05.20</small>
+                    </div>
+                  </div>
+                  <div class="top-actions">
+                    <div class="avatar-stack">
+                      <span class="avatar av-bunny">🐰</span>
+                      <span class="avatar av-bear">🧸</span>
+                    </div>
+                    <button class="icon-btn" data-go="settings" aria-label="打开设置">
+                      <svg class="icon"><use href="#i-settings"></use></svg>
+                    </button>
+                  </div>
+                </header>
+
+                <section class="hero glass-card">
+                  <span class="sheen"></span>
+                  <p class="eyebrow">TOGETHER SINCE 2023.05.20</p>
+                  <div class="day-count"><span class="num">1250</span><span class="unit">天</span></div>
+                  <p class="hero-sub">今天是我们第 <b>1251</b> 天 · 已经一起走过 <b>1250</b> 个日夜</p>
+                  <div class="couple-row">
+                    <div class="avatar-stack big">
+                      <span class="avatar av-bunny">🐰</span>
+                      <span class="avatar av-bear">🧸</span>
+                    </div>
+                    <div class="couple-text">
+                      <b>小满 <i>♥</i> 阿柚</b>
+                      <small>两个人的小宇宙 · 正在运行</small>
+                    </div>
+                    <span class="hero-spark">✦</span>
+                  </div>
+                </section>
+
+                <div class="section-head">
+                  <h2>接下来的日子</h2>
+                  <button class="text-link" data-go="dates">全部纪念日</button>
+                </div>
+
+                <article class="next-card glass-card" data-go="dates">
+                  <span class="sheen"></span>
+                  <div class="next-info">
+                    <span class="mini-pill">下一个纪念日</span>
+                    <h3>阿柚的生日 <span class="emoji">🎂</span></h3>
+                    <div class="countdown"><b>3</b><span>天后</span></div>
+                    <p>2026.10.24 · 周六</p>
+                  </div>
+                  <div class="cake-orb" aria-hidden="true"><span>🎂</span></div>
+                </article>
+
+                <div class="stat-grid">
+                  <button class="stat-card glass-card" data-go="album">
+                    <span class="stat-icon">📷</span><b>6</b><small>张照片</small>
+                  </button>
+                  <button class="stat-card glass-card" data-go="notes">
+                    <span class="stat-icon">💌</span><b>4</b><small>条留言</small>
+                  </button>
+                  <button class="stat-card glass-card" data-go="notes" data-sub="todos">
+                    <span class="stat-icon">🌷</span><b>2<span class="stat-sub">/7</span></b><small>清单完成</small>
+                  </button>
+                  <button class="stat-card glass-card" data-go="dates">
+                    <span class="stat-icon">📅</span><b>2</b><small>个日子</small>
+                  </button>
+                </div>
+
+                <div class="section-head">
+                  <h2>最近的回忆</h2>
+                  <button class="text-link" data-go="album">全部相册</button>
+                </div>
+                <div class="photo-strip">
+                  <button class="photo-tile" data-photo="assets/photo-warm.jpg" data-caption="第一次一起看海" data-date="2026.09.18">
+                    <img src="assets/photo-warm.jpg" alt="" />
+                    <span class="photo-date glass">2026.09.18</span>
+                  </button>
+                  <button class="photo-tile" data-photo="assets/photo-dusk.jpg" data-caption="傍晚的风" data-date="2026.08.02">
+                    <img src="assets/photo-dusk.jpg" alt="" />
+                    <span class="photo-date glass">2026.08.02</span>
+                  </button>
+                  <button class="photo-tile" data-photo="assets/photo-sea.jpg" data-caption="一起看海" data-date="2026.06.21">
+                    <img src="assets/photo-sea.jpg" alt="" />
+                    <span class="photo-date glass">2026.06.21</span>
+                  </button>
+                </div>
+
+                <div class="section-head">
+                  <h2>最近心事</h2>
+                  <button class="text-link" data-go="notes">去留言</button>
+                </div>
+                <article class="solid-card note-preview">
+                  <div class="note-author">
+                    <span class="avatar av-bear">🧸</span>
+                    <div><b>阿柚</b><small>2 小时前</small></div>
+                    <span class="mood-chip">🥰</span>
+                  </div>
+                  <p>冰箱里给你留了杨枝甘露，记得喝，别再放到过期。</p>
+                </article>
+
+                <article class="solid-card todo-preview">
+                  <div class="progress-ring" style="--p:29"><span>29%</span></div>
+                  <div class="todo-copy"><b>要一起做的事</b><p>完成 2 / 7 件</p></div>
+                  <button class="round-arrow" data-go="notes" data-sub="todos" aria-label="打开清单">
+                    <svg class="icon"><use href="#i-chevron"></use></svg>
+                  </button>
+                </article>
+              </section>
+
+              <!-- 相册 -->
+              <section class="page" data-page="album">
+                <header class="page-top">
+                  <div>
+                    <h1>我们的相册</h1>
+                    <p>一共收集了 6 个瞬间</p>
+                  </div>
+                  <button class="btn-primary" data-sheet="upload">
+                    <svg class="icon"><use href="#i-plus"></use></svg>上传照片
+                  </button>
+                </header>
+
+                <div class="chip-row">
+                  <button class="chip active">全部 <em>6</em></button>
+                  <button class="chip">纪念日 <em>2</em></button>
+                  <button class="chip">日常 <em>3</em></button>
+                  <button class="chip">旅行 <em>1</em></button>
+                </div>
+
+                <div class="month-head"><h2>2026 <em>9 月</em></h2><span>1 张回忆</span></div>
+                <div class="photo-grid">
+                  <button class="photo-card" data-photo="assets/photo-warm.jpg" data-caption="第一次一起看海" data-date="2026.09.18">
+                    <img src="assets/photo-warm.jpg" alt="" />
+                    <span class="photo-date">2026.09.18</span>
+                  </button>
+                  <button class="photo-card" data-photo="assets/photo-mint.jpg" data-caption="夏天的汽水" data-date="2026.09.02">
+                    <img src="assets/photo-mint.jpg" alt="" />
+                    <span class="photo-date">2026.09.02</span>
+                  </button>
+                </div>
+
+                <div class="month-head"><h2>2026 <em>8 月</em></h2><span>2 张回忆</span></div>
+                <div class="photo-grid">
+                  <button class="photo-card tall" data-photo="assets/photo-dusk.jpg" data-caption="傍晚的风" data-date="2026.08.02">
+                    <img src="assets/photo-dusk.jpg" alt="" />
+                    <span class="photo-date">2026.08.02</span>
+                  </button>
+                  <button class="photo-card" data-photo="assets/photo-sea.jpg" data-caption="一起看海" data-date="2026.08.18">
+                    <img src="assets/photo-sea.jpg" alt="" />
+                    <span class="photo-date">2026.08.18</span>
+                  </button>
+                </div>
+
+                <div class="month-head"><h2>2026 <em>6 月</em></h2><span>1 张回忆</span></div>
+                <div class="photo-grid">
+                  <button class="photo-card wide" data-photo="assets/photo-sea.jpg" data-caption="海边的傍晚" data-date="2026.06.21">
+                    <img src="assets/photo-sea.jpg" alt="" />
+                    <span class="photo-date">2026.06.21</span>
+                    <span class="source-tag">纪念日</span>
+                  </button>
+                </div>
+              </section>
+
+              <!-- 纪念日 -->
+              <section class="page" data-page="dates">
+                <header class="page-top">
+                  <div>
+                    <h1>我们的纪念日</h1>
+                    <p>重要的日子，一天都不要忘</p>
+                  </div>
+                  <button class="btn-primary" data-sheet="date">
+                    <svg class="icon"><use href="#i-plus"></use></svg>添加日子
+                  </button>
+                </header>
+
+                <div class="date-grid">
+                  <article class="date-card glass-card">
+                    <span class="date-emoji">🎂</span>
+                    <h3>阿柚的生日</h3>
+                    <div class="date-count"><b>3</b><span>天后</span></div>
+                    <div class="tag-row"><span class="tag">每年</span><span class="tag ghost">2026.10.24 · 周六</span></div>
+                    <p class="date-foot">已经 26 年 11 个月</p>
+                  </article>
+
+                  <article class="date-card glass-card">
+                    <span class="date-emoji">🎆</span>
+                    <h3>一起跨年</h3>
+                    <div class="date-count"><b>71</b><span>天后</span></div>
+                    <div class="tag-row"><span class="tag">每年</span><span class="tag ghost">2026.12.31 · 周四</span></div>
+                    <p class="date-foot">已经 1 年 10 个月</p>
+                  </article>
+
+                  <article class="date-card photo-date-card">
+                    <div class="date-photo"><img src="assets/photo-mint.jpg" alt="" /></div>
+                    <div class="date-photo-body">
+                      <h3>我们的纪念日</h3>
+                      <div class="date-count"><b>211</b><span>天后</span></div>
+                      <div class="tag-row"><span class="tag">每年</span><span class="tag ghost">2027.05.20 · 周四</span></div>
+                      <p class="date-foot">已经 3 年 5 个月</p>
+                    </div>
+                  </article>
+
+                  <article class="date-card glass-card">
+                    <span class="date-emoji">🍰</span>
+                    <h3>小满的生日</h3>
+                    <div class="date-count"><b>224</b><span>天后</span></div>
+                    <div class="tag-row"><span class="tag">每年</span><span class="tag ghost">2027.06.02 · 周三</span></div>
+                    <p class="date-foot">已经 26 年 4 个月</p>
+                  </article>
+
+                  <article class="date-card photo-date-card">
+                    <div class="date-photo"><img src="assets/photo-warm.jpg" alt="" /></div>
+                    <div class="date-photo-body">
+                      <h3>第一次一起看海</h3>
+                      <div class="date-count elapsed"><b>763</b><span>天前</span></div>
+                      <div class="tag-row"><span class="tag ghost">仅此一次</span><span class="tag ghost">2024.09.18 · 周三</span></div>
+                      <p class="date-foot">已经 2 年 1 个月</p>
+                    </div>
+                  </article>
+
+                  <article class="date-card glass-card">
+                    <span class="date-emoji">✈️</span>
+                    <h3>第一次一起旅行</h3>
+                    <div class="date-count elapsed"><b>800</b><span>天前</span></div>
+                    <div class="tag-row"><span class="tag ghost">仅此一次</span><span class="tag ghost">2024.08.12 · 周一</span></div>
+                    <p class="date-foot">已经 2 年 2 个月</p>
+                  </article>
+                </div>
+              </section>
+
+              <!-- 心语 -->
+              <section class="page" data-page="notes">
+                <header class="page-top">
+                  <div>
+                    <h1>今天想说的话</h1>
+                    <p>好的坏的都可以，反正是说给 TA 听</p>
+                  </div>
+                  <div class="segmented" role="tablist" aria-label="留言与清单">
+                    <button class="seg active" data-sub-tab="notes">留言</button>
+                    <button class="seg" data-sub-tab="todos">清单</button>
+                  </div>
+                </header>
+
+                <div class="subview active" data-subview="notes">
+                  <section class="solid-card composer">
+                    <div class="mood-row" role="group" aria-label="今天的心情">
+                      <button class="mood active">🥰</button>
+                      <button class="mood">😊</button>
+                      <button class="mood">🥹</button>
+                      <button class="mood">😴</button>
+                      <button class="mood">😤</button>
+                      <button class="mood">🤔</button>
+                      <button class="mood">🎉</button>
+                      <button class="mood">🌧️</button>
+                    </div>
+                    <textarea class="input textarea" placeholder="此刻的心情，想对 TA 说点什么…"></textarea>
+                    <div class="composer-bottom">
+                      <span class="hint">草稿会自动同步</span>
+                      <button class="btn-primary" data-send-note>说给 TA 听</button>
+                    </div>
+                  </section>
+
+                  <div class="note-list">
+                    <article class="note-row">
+                      <span class="avatar av-bear">🧸</span>
+                      <div class="bubble-wrap">
+                        <div class="bubble-meta"><b>阿柚</b><span>2 小时前</span></div>
+                        <div class="bubble left">🥰 冰箱里给你留了杨枝甘露，记得喝，别再放到过期。</div>
+                      </div>
+                    </article>
+                    <article class="note-row">
+                      <span class="avatar av-bear">🧸</span>
+                      <div class="bubble-wrap">
+                        <div class="bubble-meta"><b>阿柚</b><span>2 小时前</span></div>
+                        <div class="bubble left">😊 下班路上看到很好看的晚霞，拍下来了，但好像没有你在旁边，就没有那么好看。</div>
+                      </div>
+                    </article>
+                    <article class="note-row right">
+                      <div class="bubble-wrap">
+                        <div class="bubble-meta"><b>小满</b><span>2 小时前</span></div>
+                        <div class="bubble right">🥰 晚安，明天也要好好吃饭，不许再熬夜改方案了。</div>
+                      </div>
+                      <span class="avatar av-bunny">🐰</span>
+                    </article>
+                    <article class="note-row right">
+                      <div class="bubble-wrap">
+                        <div class="bubble-meta"><b>小满</b><span>2 小时前</span></div>
+                        <div class="bubble right">😊 今天路过那家奶茶店，想起你第一次给我买错口味的样子，一个人笑了一路。</div>
+                      </div>
+                      <span class="avatar av-bunny">🐰</span>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="subview" data-subview="todos">
+                  <section class="solid-card todo-panel">
+                    <div class="todo-head">
+                      <div class="progress-ring big" style="--p:29"><span>29%</span></div>
+                      <div><h3>恋爱清单</h3><p>完成 2 / 7 件 · 慢慢来，我们有一辈子的时间</p></div>
+                    </div>
+                    <div class="todo-input-row">
+                      <input class="input" id="todo-input" placeholder="想一起做点什么？" maxlength="120" />
+                      <button class="btn-primary" id="todo-add">加入</button>
+                    </div>
+                    <div class="todo-list" id="todo-list">
+                      <div class="todo-item"><button class="todo-check" aria-label="标记完成"></button><span>给对方写一封手写信</span></div>
+                      <div class="todo-item"><button class="todo-check" aria-label="标记完成"></button><span>拍一组胶片感的情侣写真</span></div>
+                      <div class="todo-item"><button class="todo-check" aria-label="标记完成"></button><span>养一只胖胖的橘猫</span></div>
+                      <div class="todo-item"><button class="todo-check" aria-label="标记完成"></button><span>一起去迪士尼看一次烟花</span></div>
+                      <div class="todo-item"><button class="todo-check" aria-label="标记完成"></button><span>学会做对方最爱吃的那道菜</span></div>
+                      <div class="todo-item done"><button class="todo-check" aria-label="取消完成"></button><span>一起跨年，看新年的第一场日出</span><em>我完成了</em></div>
+                      <div class="todo-item done"><button class="todo-check" aria-label="取消完成"></button><span>一起去看一次海</span><em>我完成了</em></div>
+                    </div>
+                  </section>
+                </div>
+              </section>
+
+              <!-- 设置 -->
+              <section class="page" data-page="settings">
+                <header class="page-top">
+                  <div>
+                    <h1>我们的小宇宙</h1>
+                    <p>把这里调成你们喜欢的样子</p>
+                  </div>
+                </header>
+
+                <section class="solid-card profile-card">
+                  <div class="profile-head">
+                    <span class="profile-avatar">🐰</span>
+                    <div class="profile-actions">
+                      <button class="btn-primary small" data-toast="预览：打开系统相册">上传照片</button>
+                      <button class="btn-ghost small" data-toast="预览：换成 emoji 头像">用 emoji</button>
+                      <p>JPG / PNG / WebP，会自动裁成方形</p>
+                    </div>
+                  </div>
+                  <div class="emoji-grid">
+                    <button class="emoji-choice active">🐰</button>
+                    <button class="emoji-choice">🧸</button>
+                    <button class="emoji-choice">🐱</button>
+                    <button class="emoji-choice">🐶</button>
+                    <button class="emoji-choice">🦊</button>
+                    <button class="emoji-choice">🐼</button>
+                    <button class="emoji-choice">🐨</button>
+                    <button class="emoji-choice">🦄</button>
+                    <button class="emoji-choice">🌷</button>
+                    <button class="emoji-choice">🍓</button>
+                    <button class="emoji-choice">🌙</button>
+                    <button class="emoji-choice">⭐</button>
+                  </div>
+                  <label class="field"><span>昵称</span><input class="input" value="小满" maxlength="16" /></label>
+                  <div class="form-foot"><span>照片只保存在你们自己的空间里。</span><button class="btn-primary small">保存</button></div>
+                </section>
+
+                <section class="invite-card glass-card">
+                  <span class="sheen"></span>
+                  <div class="card-title"><h2>邀请 TA</h2><span>给 TA 一个单独的入口</span></div>
+                  <div class="invite-code-row">
+                    <code class="invite-code">LOVE26</code>
+                    <button class="btn-ghost small" data-copy="LOVE26"><svg class="icon"><use href="#i-copy"></use></svg>复制</button>
+                  </div>
+                  <p class="invite-foot">六位邀请码 · 对方注册时填写就能进来</p>
+                </section>
+
+                <section class="solid-card space-card">
+                  <div class="card-title"><h2>空间设置</h2><span>名字和开始的那一天，随时可以改</span></div>
+                  <label class="field"><span>空间名字</span><input class="input" value="小满与阿柚的秘密基地" maxlength="30" /></label>
+                  <label class="field"><span>在一起的日子</span><input class="input" type="date" value="2023-05-20" /></label>
+                  <div class="storage">
+                    <div class="storage-line"><span>存储空间</span><b>3.2 MB / 512 MB</b></div>
+                    <div class="storage-bar"><i style="width:0.6%"></i></div>
+                  </div>
+                  <div class="form-foot"><span>已经一起走过 1250 天</span><button class="btn-primary small">保存</button></div>
+                </section>
+
+                <section class="solid-card list-card">
+                  <button class="list-row" data-toast="预览：打开修改密码">
+                    <span class="list-icon">🔐</span><span class="list-text"><b>修改密码</b><small>改密会让其它设备下线</small></span>
+                    <svg class="icon chevron"><use href="#i-chevron"></use></svg>
+                  </button>
+                  <button class="list-row" data-toast="两步验证当前未开放">
+                    <span class="list-icon">🛡️</span><span class="list-text"><b>两步验证</b><small>未开放 · 由后台总开关控制</small></span>
+                    <span class="badge-soft">未开放</span>
+                  </button>
+                  <button class="list-row" data-toast="预览：打开专属邀请页">
+                    <span class="list-icon">💌</span><span class="list-text"><b>专属邀请页</b><small>那封带着邀请码的信</small></span>
+                    <svg class="icon chevron"><use href="#i-chevron"></use></svg>
+                  </button>
+                  <button class="list-row" data-open-auth>
+                    <span class="list-icon">👀</span><span class="list-text"><b>登录页预览</b><small>看看登录页的液态玻璃</small></span>
+                    <svg class="icon chevron"><use href="#i-chevron"></use></svg>
+                  </button>
+                  <button class="list-row danger" data-toast="预览：退出登录">
+                    <span class="list-icon">🚪</span><span class="list-text"><b>退出登录</b><small>不会删除空间里的任何东西</small></span>
+                    <svg class="icon chevron"><use href="#i-chevron"></use></svg>
+                  </button>
+                </section>
+
+                <p class="version">小宇宙 · 0.1.0 · 原生 Android</p>
+              </section>
+
+              <!-- 登录 -->
+              <section class="page auth-page" data-page="auth">
+                <div class="auth-inner">
+                  <p class="auth-kicker"><span class="brand-heart small">♥</span> OUR LITTLE UNIVERSE</p>
+                  <h1>只属于<br />我们两个人的<br /><span>小宇宙</span></h1>
+                  <p class="auth-copy">在一起的第八天、看过的每一场日落、没说出口的小情绪，和想一起完成的 100 件小事——都收在这里。</p>
+                  <section class="login-card glass-card">
+                    <span class="sheen"></span>
+                    <h2>欢迎回来</h2>
+                    <p class="login-sub">登录后继续你们的小宇宙</p>
+                    <label class="field"><span>用户名</span><input class="input" value="demo" placeholder="你的用户名" autocomplete="username" /></label>
+                    <label class="field"><span>密码</span><input class="input" type="password" placeholder="你的密码" autocomplete="current-password" /></label>
+                    <label class="remember-row"><span class="switch on" role="switch" aria-checked="true" tabindex="0"></span><span>记住我，下次自动登录</span></label>
+                    <button class="btn-primary wide" data-login>回到我们的小宇宙</button>
+                    <p class="login-links">还没有空间？ <button data-toast="预览：创建我们的空间">创建我们的空间</button> · <button data-toast="预览：用邀请码加入">用邀请码加入</button></p>
+                    <p class="login-foot"><svg class="icon tiny"><use href="#i-lock"></use></svg> 只属于你们的私密空间，只有你们两个人能打开</p>
+                  </section>
+                  <button class="back-home" data-go="home">先随便看看 →</button>
+                </div>
+              </section>
+            </main>
+
+            <nav class="tabbar glass" aria-label="主导航">
+              <button class="tab active" data-nav="home"><svg class="icon"><use href="#i-home"></use></svg><span>首页</span></button>
+              <button class="tab" data-nav="album"><svg class="icon"><use href="#i-photo"></use></svg><span>相册</span></button>
+              <button class="tab" data-nav="dates"><svg class="icon"><use href="#i-date"></use></svg><span>纪念日</span></button>
+              <button class="tab" data-nav="notes"><svg class="icon"><use href="#i-message"></use></svg><span>心语</span></button>
+              <button class="tab" data-nav="settings"><svg class="icon"><use href="#i-user"></use></svg><span>我的</span></button>
+            </nav>
+
+            <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+            <div class="sheet-backdrop" id="sheet-backdrop"></div>
+
+            <section class="sheet glass" id="sheet-date" aria-hidden="true">
+              <div class="sheet-grab"></div>
+              <div class="sheet-head"><div><h2>添加一个日子</h2><p>把重要的那一天收进来</p></div><button class="icon-btn" data-close-sheet aria-label="关闭"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+              <label class="field"><span>叫它什么</span><input class="input" id="date-title" placeholder="比如：第一次见面" maxlength="40" /></label>
+              <label class="field"><span>日期</span><input class="input" id="date-value" type="date" value="2026-10-24" /></label>
+              <div class="sheet-row">
+                <span class="sheet-label">主数字显示</span>
+                <div class="segmented small"><button class="seg active">距离下次</button><button class="seg">已经过去</button></div>
+              </div>
+              <label class="sheet-row switch-row"><span class="sheet-label">在首页展示这个日子</span><span class="switch on" role="switch" aria-checked="true" tabindex="0"></span></label>
+              <button class="btn-primary wide" data-save-date>保存这个日子</button>
+            </section>
+
+            <section class="sheet glass" id="sheet-upload" aria-hidden="true">
+              <div class="sheet-grab"></div>
+              <div class="sheet-head"><div><h2>收进相册</h2><p>一张照片，一段小故事</p></div><button class="icon-btn" data-close-sheet aria-label="关闭"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+              <button class="upload-picker" id="upload-picker">
+                <img id="upload-preview" src="assets/photo-warm.jpg" alt="" />
+                <span><svg class="icon"><use href="#i-camera"></use></svg>换一张</span>
+              </button>
+              <label class="field"><span>这一天的故事</span><input class="input" id="upload-caption" placeholder="写点什么…" maxlength="120" /></label>
+              <div class="two-fields">
+                <label class="field"><span>日期</span><input class="input" type="date" value="2026-10-22" /></label>
+                <label class="field"><span>放进哪个相册</span><select class="input"><option>日常</option><option>纪念日</option><option>旅行</option></select></label>
+              </div>
+              <button class="btn-primary wide" data-save-upload>收进相册</button>
+            </section>
+
+            <section class="lightbox" id="lightbox" aria-hidden="true">
+              <div class="lightbox-backdrop"></div>
+              <div class="lightbox-panel glass">
+                <img id="lightbox-img" src="assets/photo-warm.jpg" alt="" />
+                <div class="lightbox-meta"><div><b id="lightbox-title">第一次一起看海</b><span id="lightbox-date">2026.09.18</span></div><button class="icon-btn" id="lightbox-close" aria-label="关闭"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side side-right">
+        <div class="glass-note glass-card">
+          <p class="side-kicker">READABILITY RULE</p>
+          <h2>玻璃有边界</h2>
+          <p>导航、信息卡片、弹窗、登录卡使用玻璃。正文、输入框、留言气泡、设置项全部落在高不透明的内容层上，保证看得清。</p>
+        </div>
+        <div class="spec-list">
+          <p><span>A</span> 高透、强模糊、流动高光，更接近 iOS 26 的液态玻璃。</p>
+          <p><span>B</span> 低透、柔焦、弱高光，更耐看、更省电，适合长期使用。</p>
+        </div>
+        <p class="side-tip">选定后，我再把这套视觉落到 Compose 原生实现里。</p>
+      </aside>
+    </div>
+  </div>
+
+  <script src="preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cream">#FFEFF5</color>
+    <color name="ink">#48243A</color>
+    <color name="muted">#A0748C</color>
+    <color name="rose">#FF5F8F</color>
+    <color name="rose_deep">#EF3D74</color>
+    <color name="splash_sky">#96B8FC</color>
+</resources>
