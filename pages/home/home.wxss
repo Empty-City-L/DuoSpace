@@ -1,0 +1,558 @@
+.home {
+  padding-left: 30rpx;
+  padding-right: 30rpx;
+}
+
+.error-card {
+  margin-top: 40rpx;
+  padding: 70rpx 34rpx;
+}
+
+.retry {
+  margin-top: 22rpx;
+}
+
+/* ---------------------------------------------------------- Hero */
+.hero {
+  padding: 26rpx 30rpx 30rpx;
+  border-radius: 60rpx;
+  background:
+    radial-gradient(120% 100% at 12% 0%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 58%),
+    linear-gradient(135deg, rgba(255, 224, 238, 0.42), rgba(236, 214, 255, 0.26) 58%, rgba(214, 232, 255, 0.24));
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.hero-mark {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  font-size: 30rpx;
+  background: radial-gradient(circle at 32% 28%, #ffffff, #ffe1ec 72%);
+  box-shadow: 0 10rpx 24rpx -16rpx rgba(190, 50, 105, 0.55);
+}
+
+.hero-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-space {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink);
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.hero-since {
+  margin-top: 4rpx;
+  color: var(--muted);
+  font-size: 19rpx;
+  letter-spacing: 0.12em;
+}
+
+.hero-avatars {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.avatar-xs {
+  width: 50rpx;
+  height: 50rpx;
+  font-size: 24rpx;
+}
+
+.avatar-partner {
+  margin-left: -16rpx;
+  background: #fff7fb;
+}
+
+.hero-top .glass-icon-btn {
+  width: 58rpx;
+  height: 58rpx;
+  font-size: 26rpx;
+}
+
+.hero-rule {
+  height: 2rpx;
+  margin: 22rpx 0 18rpx;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.62));
+}
+
+.hero-main {
+  padding-top: 2rpx;
+}
+
+.hero-eyebrow {
+  color: var(--rose-deep);
+  font-size: 18rpx;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+.hero-days {
+  display: flex;
+  align-items: baseline;
+  margin-top: 6rpx;
+}
+
+.hero-num {
+  font-size: 132rpx;
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+}
+
+.hero-unit {
+  margin-left: 10rpx;
+  color: var(--ink-soft);
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.hero-sentence {
+  margin-top: 12rpx;
+  color: var(--ink-soft);
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.hero-people {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-top: 18rpx;
+}
+
+.hero-people .avatar-xs {
+  width: 58rpx;
+  height: 58rpx;
+  font-size: 27rpx;
+}
+
+.hero-people-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-names {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink);
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.hero-names .heart {
+  color: var(--rose);
+}
+
+.hero-status {
+  margin-top: 3rpx;
+  color: var(--muted);
+  font-size: 19rpx;
+  letter-spacing: 0.04em;
+}
+
+.hero-spark {
+  flex: none;
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 30rpx;
+  text-shadow: 0 4rpx 16rpx rgba(255, 110, 165, 0.45);
+}
+
+/* ---------------------------------------------------------- 章节 */
+.section-head {
+  margin-top: 56rpx;
+  padding: 0 4rpx 22rpx;
+}
+
+.hero-head {
+  margin-top: 40rpx;
+}
+
+.stats-head {
+  margin-top: 56rpx;
+}
+
+.section-title {
+  font-size: 48rpx;
+}
+
+/* ---------------------------------------------------------- 下一个纪念日 */
+.next-card {
+  padding: 24rpx 28rpx 22rpx;
+}
+
+.next-chip {
+  display: inline-flex;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  color: var(--rose-deep);
+  font-size: 20rpx;
+  background: rgba(255, 95, 143, 0.12);
+}
+
+.next-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-top: 14rpx;
+}
+
+.next-title {
+  color: var(--ink);
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.next-days {
+  display: flex;
+  align-items: baseline;
+  margin-top: 4rpx;
+}
+
+.next-n {
+  color: var(--rose-deep);
+  font-size: 84rpx;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.next-u {
+  margin-left: 8rpx;
+  color: var(--muted);
+  font-size: 22rpx;
+}
+
+.next-emoji {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 50%;
+  font-size: 50rpx;
+  background: rgba(255, 255, 255, 0.7);
+  border: 2rpx solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 16rpx 32rpx -20rpx rgba(190, 50, 105, 0.55);
+}
+
+.next-date {
+  margin-top: 6rpx;
+  color: var(--muted-2);
+  font-size: 20rpx;
+  letter-spacing: 0.06em;
+}
+
+.next-sub {
+  margin-top: 8rpx;
+  color: var(--muted);
+  font-size: 23rpx;
+  line-height: 1.7;
+}
+
+.next-add {
+  margin-top: 14rpx;
+}
+
+.elapsed-card {
+  margin-top: 20rpx;
+  padding: 6rpx 28rpx;
+}
+
+.elapsed-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 16rpx 0;
+}
+
+.elapsed-row + .elapsed-row {
+  border-top: 2rpx solid rgba(255, 255, 255, 0.55);
+}
+
+.elapsed-emoji {
+  font-size: 28rpx;
+}
+
+.elapsed-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-soft);
+  font-size: 25rpx;
+}
+
+.elapsed-label {
+  flex: none;
+  color: var(--rose-deep);
+  font-size: 21rpx;
+}
+
+/* ---------------------------------------------------------- 统计 */
+.stats {
+  display: flex;
+  padding: 30rpx 8rpx;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.stat + .stat {
+  border-left: 2rpx solid rgba(255, 255, 255, 0.55);
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 26rpx;
+}
+
+.stat-value {
+  margin-top: 2rpx;
+  color: var(--ink);
+  font-size: 34rpx;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 19rpx;
+}
+
+/* ---------------------------------------------------------- 照片 */
+.photo-strip {
+  width: 100%;
+  padding: 2rpx 2rpx 8rpx;
+  white-space: nowrap;
+}
+
+.photo-tile {
+  position: relative;
+  display: inline-block;
+  width: 296rpx;
+  height: 352rpx;
+  margin-right: 16rpx;
+  overflow: hidden;
+  vertical-align: top;
+  border-radius: 40rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 24rpx 46rpx -32rpx rgba(190, 50, 105, 0.55);
+}
+
+.photo-tile:last-child {
+  margin-right: 0;
+}
+
+.photo-tile image {
+  width: 100%;
+  height: 100%;
+}
+
+.photo-date {
+  position: absolute;
+  top: 14rpx;
+  left: 14rpx;
+  padding: 5rpx 14rpx;
+  border-radius: 999rpx;
+  color: var(--ink-soft);
+  font-size: 18rpx;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+/* ---------------------------------------------------------- 留言 */
+.note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.note-card {
+  display: flex;
+  gap: 16rpx;
+  padding: 24rpx;
+}
+
+.note-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.note-name {
+  color: var(--ink);
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.note-time {
+  flex: none;
+  color: var(--muted-2);
+  font-size: 20rpx;
+}
+
+.note-content {
+  margin-top: 8rpx;
+  color: var(--ink-soft);
+  font-size: 25rpx;
+  line-height: 1.62;
+  word-break: break-word;
+}
+
+.note-mood {
+  margin-right: 8rpx;
+}
+
+/* ---------------------------------------------------------- 清单 */
+.todo-panel {
+  padding: 30rpx;
+}
+
+.todo-top {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.todo-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 50%;
+  border: 6rpx solid rgba(255, 211, 226, 0.9);
+  background: rgba(255, 255, 255, 0.48);
+}
+
+.todo-pct {
+  color: var(--rose-deep);
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.todo-title {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.todo-sub {
+  margin-top: 6rpx;
+  color: var(--muted);
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.progress {
+  height: 10rpx;
+  margin: 22rpx 0 6rpx;
+  overflow: hidden;
+  border-radius: 999rpx;
+  background: rgba(255, 227, 238, 0.75);
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #ffa4c0, #ef3d74);
+  transition: width 0.3s;
+}
+
+.todo-list {
+  margin-top: 6rpx;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 0;
+  border-top: 2rpx solid rgba(255, 255, 255, 0.55);
+}
+
+.todo-check {
+  flex: none;
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  border: 3rpx solid #ffb9cf;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.todo-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink-soft);
+  font-size: 25rpx;
+  line-height: 1.5;
+}
+
+.todo-add {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 18rpx;
+}
+
+.todo-input-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-input {
+  width: 100%;
+  height: 72rpx;
+  line-height: 72rpx;
+  padding: 0 22rpx;
+}
+
+.todo-add .btn {
+  flex: none;
+  height: 72rpx;
+}
+
+.page-foot {
+  padding: 44rpx 10rpx 20rpx;
+  text-align: center;
+  color: var(--muted-2);
+  font-size: 20rpx;
+  letter-spacing: 0.04em;
+}

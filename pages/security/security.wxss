@@ -1,0 +1,137 @@
+.security {
+  padding-top: 20rpx;
+}
+
+.error-card {
+  margin-top: 60rpx;
+  padding: 70rpx 34rpx;
+}
+
+.retry {
+  margin-top: 22rpx;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 28rpx;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.94), rgba(255, 235, 243, 0.86));
+}
+
+.hero-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 26rpx;
+  font-size: 44rpx;
+  background: linear-gradient(140deg, #ffe1ec, #fff2f7);
+  border: 2rpx solid rgba(255, 255, 255, 0.95);
+}
+
+.hero-title {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.hero-sub {
+  margin-top: 6rpx;
+  color: var(--muted);
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.block {
+  margin-top: 20rpx;
+  padding: 28rpx;
+}
+
+.card-title {
+  margin-bottom: 20rpx;
+  font-size: 29rpx;
+  font-weight: 600;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14rpx;
+}
+
+.card-title-row .card-title {
+  margin-bottom: 0;
+}
+
+.status {
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  color: var(--muted);
+  font-size: 20rpx;
+  background: rgba(255, 255, 255, 0.7);
+  border: 2rpx solid rgba(255, 255, 255, 0.95);
+}
+
+.status.on {
+  color: #2f8f67;
+  background: #ebf9f1;
+  border-color: #c9efdb;
+}
+
+.desc {
+  margin-bottom: 20rpx;
+  color: var(--ink-soft);
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.hint {
+  margin-top: 16rpx;
+  color: var(--muted-2);
+  font-size: 21rpx;
+  line-height: 1.6;
+}
+
+.safety-tip {
+  padding: 30rpx 12rpx 10rpx;
+  text-align: center;
+  color: var(--muted-2);
+  font-size: 20rpx;
+  line-height: 1.7;
+}
+
+.secret-box {
+  padding: 24rpx;
+  border-radius: 20rpx;
+  color: var(--rose-deep);
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-align: center;
+  line-height: 1.6;
+  word-break: keep-all;
+  background: linear-gradient(140deg, rgba(255, 224, 234, 0.85), rgba(255, 243, 247, 0.9));
+  border: 2rpx solid rgba(255, 255, 255, 0.95);
+}
+
+.secret-actions {
+  display: flex;
+  gap: 14rpx;
+  margin: 16rpx 0 24rpx;
+}
+
+.secret-actions .btn {
+  flex: 1;
+}
+
+.setup-code-field {
+  margin-top: 8rpx;
+}
+
+.code-input {
+  letter-spacing: 0.28em;
+  font-size: 32rpx;
+}

@@ -1,0 +1,316 @@
+.notes {
+  padding-top: 6rpx;
+  padding-left: 30rpx;
+  padding-right: 30rpx;
+}
+
+.error-card {
+  margin-top: 60rpx;
+  padding: 70rpx 34rpx;
+}
+
+.retry {
+  margin-top: 22rpx;
+}
+
+.notes-head {
+  padding: 4rpx 6rpx 20rpx;
+}
+
+.notes-title {
+  font-family: var(--serif);
+  font-size: 54rpx;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.16;
+}
+
+.notes-sub {
+  margin-top: 8rpx;
+  color: var(--muted);
+  font-size: 21rpx;
+}
+
+.notes-seg {
+  margin-bottom: 20rpx;
+}
+
+/* ---------------------------------------------------------- 留言编辑 */
+.composer {
+  padding: 26rpx;
+}
+
+.composer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-bottom: 18rpx;
+}
+
+.composer-title {
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.composer-tools {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.draft-state {
+  color: var(--muted-2);
+  font-size: 19rpx;
+}
+
+.clear-link {
+  color: var(--rose-deep);
+  font-size: 21rpx;
+}
+
+.mood-row {
+  width: 100%;
+  margin-bottom: 16rpx;
+  white-space: nowrap;
+}
+
+.mood {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68rpx;
+  height: 68rpx;
+  margin-right: 12rpx;
+  border-radius: 20rpx;
+  font-size: 33rpx;
+  background: rgba(255, 255, 255, 0.66);
+  border: 2rpx solid rgba(255, 255, 255, 0.92);
+}
+
+.mood.on {
+  background: linear-gradient(140deg, #ffe0ea, #fff2f6);
+  border-color: var(--rose-soft);
+  box-shadow: 0 10rpx 20rpx -14rpx rgba(239, 61, 116, 0.7);
+}
+
+.note-input {
+  min-height: 190rpx;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.composer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.char-count {
+  flex: none;
+  white-space: nowrap;
+  color: var(--muted-2);
+  font-size: 20rpx;
+}
+
+.composer-actions {
+  display: flex;
+  flex: none;
+  gap: 12rpx;
+}
+
+.composer-actions .btn {
+  padding: 0 26rpx;
+}
+
+.note-section-head {
+  margin-top: 30rpx;
+}
+
+/* ---------------------------------------------------------- 留言列表 */
+.note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.note {
+  display: flex;
+  gap: 16rpx;
+  padding: 22rpx;
+}
+
+.note-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.note-name {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.note-time {
+  flex: none;
+  color: var(--muted-2);
+  font-size: 20rpx;
+}
+
+.note-content {
+  margin-top: 8rpx;
+  color: var(--ink-soft);
+  font-size: 26rpx;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.note-mood {
+  margin-right: 8rpx;
+}
+
+.list-tip {
+  padding: 18rpx 0 4rpx;
+  text-align: center;
+  color: var(--muted-2);
+  font-size: 19rpx;
+}
+
+/* ---------------------------------------------------------- 清单 */
+.todo-card {
+  padding: 28rpx;
+}
+
+.todo-head {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.todo-score {
+  display: flex;
+  align-items: baseline;
+  flex: none;
+  min-width: 120rpx;
+}
+
+.todo-done {
+  color: var(--rose-deep);
+  font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+  font-size: 62rpx;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.todo-total {
+  margin-left: 4rpx;
+  color: var(--muted);
+  font-size: 24rpx;
+}
+
+.todo-head-title {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.todo-head-sub {
+  margin-top: 6rpx;
+  color: var(--muted);
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.progress {
+  height: 10rpx;
+  margin: 24rpx 0 20rpx;
+  overflow: hidden;
+  border-radius: 999rpx;
+  background: #ffe3ee;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #ffa4c0, #ef3d74);
+  transition: width 0.3s;
+}
+
+.todo-add {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.todo-input-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-input {
+  width: 100%;
+  height: 72rpx;
+  line-height: 72rpx;
+  padding: 0 22rpx;
+}
+
+.todo-add .btn {
+  flex: none;
+  height: 72rpx;
+}
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-top: 20rpx;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 22rpx;
+}
+
+.todo-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 3rpx solid #ffb9cf;
+  background: #fff;
+  color: #fff;
+  font-size: 24rpx;
+}
+
+.todo-check.on {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff7aa5, #ef3d74);
+}
+
+.todo-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink-soft);
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.todo-text.strike {
+  color: var(--muted-2);
+  text-decoration: line-through;
+}
+
+.todo-item.done {
+  opacity: 0.72;
+}

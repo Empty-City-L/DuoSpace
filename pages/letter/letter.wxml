@@ -1,0 +1,113 @@
+<app-scene />
+
+<view class="screen letter">
+  <view class="loading" wx:if="{{loading}}">
+    <text class="boot-heart">💌</text>
+    <view>正在打开信封…</view>
+  </view>
+
+  <view class="card empty error-card" wx:elif="{{error}}">
+    <text class="big">🥀</text>
+    <text class="title">加载失败</text>
+    <text class="desc">{{error}}</text>
+    <button class="btn btn-ghost btn-sm retry" bindtap="retry">再试一次</button>
+  </view>
+
+  <block wx:else>
+    <view class="letter-head">
+      <view class="grow">
+        <view class="letter-title">信封</view>
+        <view class="letter-sub">写一封信，生成专属链接，发给 TA 拆开</view>
+      </view>
+    </view>
+
+    <view class="seg notes-seg">
+      <view class="seg-item {{tab === 'write' ? 'on' : ''}}" data-tab="write" bindtap="pickTab">写一封</view>
+      <view class="seg-item {{tab === 'list' ? 'on' : ''}}" data-tab="list" bindtap="pickTab">已寄出 {{letters.length}}</view>
+    </view>
+
+    <block wx:if="{{tab === 'write'}}">
+      <view class="card composer">
+        <view class="card-title">选一款信封</view>
+        <view class="style-grid">
+          <view class="style-chip {{form.style === item.key ? 'on' : ''}}" wx:for="{{styles}}" wx:key="key" data-style="{{item.key}}" bindtap="pickStyle">
+            <view class="style-dot" style="background: {{item.bg}}"></view>
+            <text class="style-name">{{item.name}}</text>
+          </view>
+        </view>
+
+        <view class="field">
+          <text class="field-label">收件人（显示在信封上，可留空）</text>
+          <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" maxlength="30" value="{{form.toName}}" placeholder="TA 的名字" data-field="toName" bindinput="onField" />
+        </view>
+
+        <view class="field">
+          <text class="field-label">标题</text>
+          <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" maxlength="60" value="{{form.title}}" placeholder="致我最喜欢的人" data-field="title" bindinput="onField" />
+        </view>
+
+        <view class="field">
+          <text class="field-label">正文（换行分段）</text>
+          <textarea class="textarea letter-body" maxlength="4000" value="{{form.body}}" placeholder="见字如面……" data-field="body" bindinput="onField" />
+        </view>
+
+        <view class="field">
+          <text class="field-label">落款（可留空）</text>
+          <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" maxlength="30" value="{{form.sign}}" placeholder="—— 你的小宇宙" data-field="sign" bindinput="onField" />
+        </view>
+
+        <button class="btn btn-primary btn-block create-btn" loading="{{saving}}" disabled="{{saving}}" bindtap="createLetter">生成信封链接</button>
+        <view class="hint">生成后把链接发给 TA，对方打开就是网页版拆信动画。</view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="letter-list" wx:if="{{letters.length}}">
+        <view class="letter-card card" wx:for="{{letters}}" wx:key="id">
+          <view class="letter-top">
+            <view class="style-dot big" style="background: {{item.bg}}"></view>
+            <view class="grow">
+              <view class="letter-name">{{item.title}}</view>
+              <view class="letter-meta">{{item.styleName}} · {{item.timeText}}</view>
+            </view>
+            <view class="opened {{item.openedCount ? 'on' : ''}}">{{item.openedText}}</view>
+          </view>
+          <view class="letter-to" wx:if="{{item.toName}}">致 {{item.toName}}</view>
+          <view class="letter-actions">
+            <button class="btn btn-ghost btn-sm" data-url="{{item.url}}" bindtap="copyLink">复制链接</button>
+            <button class="btn btn-ghost btn-sm" data-url="{{item.url}}" bindtap="openLetter">浏览器打开</button>
+            <button class="btn btn-danger btn-sm" data-id="{{item.id}}" bindtap="deleteLetter">收回</button>
+          </view>
+        </view>
+      </view>
+
+      <view class="card empty" wx:else>
+        <text class="big">✉️</text>
+        <text class="title">还没有寄出的信</text>
+        <text class="desc">写一封信，给普通的日子一点仪式感。</text>
+        <button class="btn btn-primary btn-sm" data-tab="write" bindtap="pickTab">去写一封</button>
+      </view>
+    </block>
+  </block>
+
+  <view class="mask" wx:if="{{resultOpen}}" bindtap="closeResult"></view>
+  <view class="sheet" wx:if="{{resultOpen}}">
+    <view class="sheet-head">
+      <view class="sheet-title">信封做好啦 💌</view>
+      <view class="sheet-close" bindtap="closeResult">✕</view>
+    </view>
+    <view class="result-style">
+      <view class="style-dot big" style="background: {{result.bg}}"></view>
+      <view class="grow">
+        <view class="letter-name">{{result.title}}</view>
+        <view class="letter-meta">{{result.styleName}}{{result.toName ? ' · 致 ' + result.toName : ''}}</view>
+      </view>
+    </view>
+    <view class="result-url">{{result.url}}</view>
+    <view class="welcome-actions">
+      <button class="btn btn-ghost btn-sm" data-url="{{result.url}}" bindtap="copyLink">复制链接</button>
+      <button class="btn btn-primary btn-sm" data-url="{{result.url}}" bindtap="openLetter">浏览器打开</button>
+    </view>
+    <view class="hint result-hint">把链接发给 TA，就能拆开这封信。</view>
+  </view>
+</view>

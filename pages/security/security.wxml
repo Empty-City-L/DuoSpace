@@ -1,0 +1,113 @@
+<app-scene />
+
+<view class="screen security">
+  <view class="loading" wx:if="{{loading}}">
+    <text class="boot-heart">🔐</text>
+    <view>正在检查账号安全…</view>
+  </view>
+
+  <view class="card empty error-card" wx:elif="{{error}}">
+    <text class="big">🥀</text>
+    <text class="title">加载失败</text>
+    <text class="desc">{{error}}</text>
+    <button class="btn btn-ghost btn-sm retry" bindtap="retry">再试一次</button>
+  </view>
+
+  <block wx:else>
+    <view class="hero card">
+      <text class="hero-icon">🔐</text>
+      <view class="grow">
+        <view class="hero-title">账号安全</view>
+        <view class="hero-sub">@{{user.username}} · {{twoFactorEnabled ? '两步验证已开启' : '密码和验证器都由你掌握'}}</view>
+      </view>
+    </view>
+
+    <view class="block card">
+      <view class="card-title">修改密码</view>
+      <view class="field">
+        <text class="field-label">当前密码</text>
+        <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" password maxlength="64" value="{{currentPassword}}" placeholder="输入现在的密码" data-field="currentPassword" bindinput="onPasswordField" />
+      </view>
+      <view class="field">
+        <text class="field-label">新密码</text>
+        <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" password maxlength="64" value="{{newPassword}}" placeholder="至少 8 位" data-field="newPassword" bindinput="onPasswordField" />
+      </view>
+      <view class="field">
+        <text class="field-label">再输入一次新密码</text>
+        <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" password maxlength="64" value="{{confirmPassword}}" placeholder="确认新密码" data-field="confirmPassword" bindinput="onPasswordField" />
+      </view>
+      <button class="btn btn-primary btn-block" loading="{{savingPassword}}" disabled="{{savingPassword}}" bindtap="savePassword">保存新密码</button>
+      <view class="hint">修改后其他设备会自动退出，当前设备保持登录。</view>
+    </view>
+
+    <view class="block card">
+      <view class="card-title-row">
+        <view class="card-title">两步验证</view>
+        <text class="status {{twoFactorEnabled ? 'on' : ''}}">{{twoFactorEnabled ? '已开启' : '未开启'}}</text>
+      </view>
+      <view class="desc">
+        开启后，每次登录都要输入验证器 App（Google Authenticator、Microsoft Authenticator 等）里的 6 位动态码。
+      </view>
+      <button wx:if="{{!twoFactorEnabled}}" class="btn btn-primary btn-block" disabled="{{!twoFactorAvailable}}" bindtap="startSetup">
+        {{twoFactorAvailable ? '开启两步验证' : '站长暂未开启两步验证'}}
+      </button>
+      <button wx:else class="btn btn-danger btn-block" bindtap="startDisable">关闭两步验证</button>
+    </view>
+
+    <view class="safety-tip">登录会话有效期 30 天；开启两步验证后，新设备登录必须验证动态码。</view>
+  </block>
+
+  <!-- 开启两步验证 -->
+  <view class="mask" wx:if="{{sheetType === 'setup'}}" bindtap="closeSheet"></view>
+  <view class="sheet" wx:if="{{sheetType === 'setup'}}">
+    <view class="sheet-head">
+      <view class="sheet-title">开启两步验证</view>
+      <view class="sheet-close" bindtap="closeSheet">✕</view>
+    </view>
+
+    <block wx:if="{{setupStep === 'password'}}">
+      <view class="desc">先确认是你本人。</view>
+      <view class="field">
+        <text class="field-label">当前密码</text>
+        <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" password maxlength="64" value="{{setupPassword}}" placeholder="输入当前密码" bindinput="onSetupPassword" confirm-type="done" bindconfirm="submitSetupPassword" />
+      </view>
+      <button class="btn btn-primary btn-block" loading="{{setting2fa}}" disabled="{{setting2fa}}" bindtap="submitSetupPassword">下一步</button>
+    </block>
+
+    <block wx:else>
+      <view class="desc">把下面这串密钥添加到验证器 App（手动输入或复制后粘贴）：</view>
+      <view class="secret-box">{{setupPretty}}</view>
+      <view class="secret-actions">
+        <button class="btn btn-ghost btn-sm" bindtap="copySecret">复制密钥</button>
+        <button class="btn btn-ghost btn-sm" bindtap="copyOtpAuth">复制 otpauth</button>
+      </view>
+
+      <view class="field setup-code-field">
+        <text class="field-label">验证器里的 6 位动态码</text>
+        <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input code-input" type="number" maxlength="6" value="{{setupCode}}" placeholder="000000" bindinput="onSetupCode" />
+      </view>
+      <button class="btn btn-primary btn-block" loading="{{setting2fa}}" disabled="{{setting2fa}}" bindtap="enableTwoFactor">确认开启</button>
+      <view class="hint">开启后请把验证器备份好，换手机时还需要它。</view>
+    </block>
+  </view>
+
+  <!-- 关闭两步验证 -->
+  <view class="mask" wx:if="{{sheetType === 'disable'}}" bindtap="closeSheet"></view>
+  <view class="sheet" wx:if="{{sheetType === 'disable'}}">
+    <view class="sheet-head">
+      <view class="sheet-title">关闭两步验证</view>
+      <view class="sheet-close" bindtap="closeSheet">✕</view>
+    </view>
+
+    <view class="desc">关闭后登录只需要密码。请输入当前密码和验证器动态码确认。</view>
+    <view class="field">
+      <text class="field-label">当前密码</text>
+      <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" password maxlength="64" value="{{disablePassword}}" placeholder="当前密码" bindinput="onDisablePassword" />
+    </view>
+    <view class="field">
+      <text class="field-label">动态验证码</text>
+      <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input code-input" type="number" maxlength="6" value="{{disableCode}}" placeholder="000000" bindinput="onDisableCode" />
+    </view>
+    <button class="btn btn-danger btn-block" loading="{{setting2fa}}" disabled="{{setting2fa}}" bindtap="disableTwoFactor">确认关闭</button>
+  </view>
+</view>

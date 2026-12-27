@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "专属邀请页",
+  "backgroundColor": "#ffeef5",
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "app-scene": "/components/scene/scene"
+  }
+}

@@ -1,0 +1,226 @@
+.auth-screen {
+  position: relative;
+  min-height: 100vh;
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  overflow: hidden;
+  background: transparent;
+}
+
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(60rpx);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.b1 {
+  top: 8%;
+  left: -120rpx;
+  width: 380rpx;
+  height: 380rpx;
+  background: #ffc0d8;
+}
+
+.b2 {
+  top: 30%;
+  right: -150rpx;
+  width: 420rpx;
+  height: 420rpx;
+  background: #d9c2ff;
+}
+
+.b3 {
+  bottom: 2%;
+  left: 20%;
+  width: 360rpx;
+  height: 360rpx;
+  background: #ffd9c8;
+}
+
+.auth-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 760rpx;
+  margin: 0 auto;
+}
+
+.brand {
+  padding: 18rpx 8rpx 28rpx;
+}
+
+.badge {
+  display: inline-block;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  color: var(--rose-deep);
+  font-size: 21rpx;
+  letter-spacing: 0.14em;
+  background: rgba(255, 255, 255, 0.62);
+  border: 2rpx solid rgba(255, 255, 255, 0.9);
+}
+
+.title {
+  margin-top: 18rpx;
+  font-size: 62rpx;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.title.em {
+  margin-top: 0;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+  font-style: italic;
+  color: var(--rose-deep);
+}
+
+.lede {
+  margin-top: 18rpx;
+  color: var(--ink-soft);
+  font-size: 25rpx;
+  line-height: 1.8;
+}
+
+.feature-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 20rpx;
+}
+
+.feat {
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  color: var(--ink-soft);
+  font-size: 21rpx;
+  background: rgba(255, 255, 255, 0.5);
+  border: 2rpx solid rgba(255, 255, 255, 0.82);
+}
+
+.panel {
+  margin-top: 8rpx;
+  padding: 28rpx 28rpx 30rpx;
+  border-radius: 36rpx;
+  background:
+    radial-gradient(120% 90% at 14% 0%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0.42));
+}
+
+.panel-head {
+  margin: 22rpx 4rpx 24rpx;
+}
+
+.panel-title {
+  font-size: 38rpx;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.panel-sub {
+  margin-top: 8rpx;
+  color: var(--muted);
+  font-size: 23rpx;
+  line-height: 1.6;
+}
+
+.auth-error {
+  margin: 0 0 20rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+  color: #c22c4e;
+  font-size: 24rpx;
+  line-height: 1.5;
+  background: rgba(255, 95, 143, 0.1);
+  border: 2rpx solid rgba(255, 95, 143, 0.22);
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-input {
+  padding-right: 84rpx;
+}
+
+.pw-eye {
+  position: absolute;
+  top: 0;
+  right: 24rpx;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  color: var(--muted);
+}
+
+.picker-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 82rpx;
+}
+
+.picker-arrow {
+  color: var(--muted-2);
+}
+
+.code-input {
+  letter-spacing: 0.28em;
+  font-size: 32rpx;
+}
+
+.hint {
+  margin: 4rpx 6rpx 24rpx;
+  color: var(--muted);
+  font-size: 22rpx;
+  line-height: 1.7;
+}
+
+.hint-strong {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.submit {
+  margin-top: 10rpx;
+  height: 84rpx;
+  font-size: 29rpx;
+}
+
+.auth-hint {
+  margin-top: 20rpx;
+  text-align: center;
+  color: var(--muted-2);
+  font-size: 21rpx;
+  line-height: 1.7;
+}
+
+.closed-hint {
+  color: var(--muted);
+}
+
+.back-line {
+  margin-top: 22rpx;
+  text-align: center;
+  color: var(--rose-deep);
+  font-size: 23rpx;
+}
+
+.auth-later {
+  padding: 26rpx 10rpx 0;
+  text-align: center;
+  color: var(--rose-deep);
+  font-size: 24rpx;
+}
+
+.auth-foot {
+  padding: 28rpx 10rpx 10rpx;
+  text-align: center;
+  color: var(--muted-2);
+  font-size: 20rpx;
+  letter-spacing: 0.04em;
+}

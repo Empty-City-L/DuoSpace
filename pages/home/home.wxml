@@ -1,0 +1,237 @@
+<app-scene />
+
+<view class="screen home screen-tab" style="padding-top: {{statusBarHeight + 8}}px;">
+  <view class="top-scrim" style="height: {{statusBarHeight + 8}}px; opacity: {{topScrim}};"></view>
+  <view class="loading" wx:if="{{loading}}">
+    <text class="boot-heart">💗</text>
+    <view>正在打开我们的小宇宙…</view>
+  </view>
+
+  <view class="card empty error-card" wx:elif="{{error}}">
+    <text class="big">🥀</text>
+    <text class="title">加载失败</text>
+    <text class="desc">{{error}}</text>
+    <button class="btn btn-ghost btn-sm retry" bindtap="retry">再试一次</button>
+  </view>
+
+  <block wx:else>
+    <view class="guest-bar" wx:if="{{guest}}">
+      <text>这是演示数据，可以先随便逛；登录后才是你们自己的空间。</text>
+      <text class="guest-link" bindtap="goLogin">去登录</text>
+    </view>
+    <view class="hero card">
+      <view class="hero-top">
+        <view class="hero-mark">💗</view>
+        <view class="hero-title-wrap">
+          <view class="hero-space">{{space.name}}</view>
+          <view class="hero-since">{{since}} 至今</view>
+        </view>
+        <view class="hero-avatars" bindtap="goMe">
+          <view class="avatar avatar-xs">
+            <image wx:if="{{user.avatarUrl}}" src="{{user.avatarUrl}}" mode="aspectFill" />
+            <text wx:else>{{user.avatar || '🐰'}}</text>
+          </view>
+          <view class="avatar avatar-xs avatar-partner">
+            <image wx:if="{{partner.avatarUrl}}" src="{{partner.avatarUrl}}" mode="aspectFill" />
+            <text wx:elif="{{partner}}">{{partner.avatar || '🐻'}}</text>
+            <text wx:else>?</text>
+          </view>
+        </view>
+        <view class="glass-icon-btn" bindtap="reload">↻</view>
+        <view class="glass-icon-btn" bindtap="goMe">⚙</view>
+      </view>
+
+      <view class="hero-rule"></view>
+
+      <view class="hero-main">
+        <view class="hero-eyebrow">TOGETHER SINCE {{since}}</view>
+        <view class="hero-days">
+          <text class="hero-num serif-gradient">{{days >= 0 ? days : '—'}}</text>
+          <text class="hero-unit">天</text>
+        </view>
+        <view class="hero-sentence">今天是我们第 {{dayNo || '—'}} 天 · 已经一起走过 {{days > 0 ? days : 0}} 个日夜</view>
+        <view class="hero-people" bindtap="goMe">
+          <view class="hero-avatars">
+            <view class="avatar avatar-xs">
+              <image wx:if="{{user.avatarUrl}}" src="{{user.avatarUrl}}" mode="aspectFill" />
+              <text wx:else>{{user.avatar || '🐰'}}</text>
+            </view>
+            <view class="avatar avatar-xs avatar-partner">
+              <image wx:if="{{partner.avatarUrl}}" src="{{partner.avatarUrl}}" mode="aspectFill" />
+              <text wx:elif="{{partner}}">{{partner.avatar || '🐻'}}</text>
+              <text wx:else>?</text>
+            </view>
+          </view>
+          <view class="hero-people-copy">
+            <view class="hero-names">
+              {{user.nickname}} <text class="heart">♥</text> {{partner ? partner.nickname : 'TA'}}
+            </view>
+            <view class="hero-status">两个人的小宇宙 · 正在运行</view>
+          </view>
+          <text class="hero-spark">✦</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-head hero-head">
+      <view class="section-title">接下来的日子</view>
+      <text class="link-more" bindtap="goDates">全部纪念日</text>
+    </view>
+
+    <view class="next-card card" wx:if="{{next}}" bindtap="goDates">
+      <view class="next-chip">下一个纪念日</view>
+      <view class="next-main-row">
+        <view class="next-copy">
+          <view class="next-title">{{next.title}}</view>
+          <view class="next-days">
+            <text class="next-n serif">{{next.days === 0 ? '今天' : next.days}}</text>
+            <text class="next-u">{{next.days === 0 ? '🎉' : '天后'}}</text>
+          </view>
+        </view>
+        <view class="next-emoji">{{next.emoji}}</view>
+      </view>
+      <view class="next-date">{{next.dateText}}</view>
+    </view>
+
+    <view class="next-card empty-next card" wx:else>
+      <text class="next-chip">{{hasDates ? '最近没有倒数的日子' : '还没有纪念日'}}</text>
+      <view class="next-title">{{hasDates ? '下一次心动还在路上' : '把重要的日子记下来吧'}}</view>
+      <view class="next-sub">生日、第一次见面、在一起的周年……每一次倒计时，都是一次心动。</view>
+      <button class="btn btn-primary btn-sm next-add" bindtap="goAddDate">{{hasDates ? '再添加一个日子' : '添加第一个纪念日'}}</button>
+    </view>
+
+    <view class="elapsed-card card" wx:if="{{elapsed.length}}">
+      <view class="elapsed-row" wx:for="{{elapsed}}" wx:key="id">
+        <text class="elapsed-emoji">{{item.emoji}}</text>
+        <text class="elapsed-title">{{item.title}}</text>
+        <text class="elapsed-label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <view class="section-head stats-head">
+      <view class="section-title">我们的统计</view>
+    </view>
+
+    <view class="stats card">
+      <view class="stat" bindtap="goAlbum">
+        <view class="stat-icon">📷</view>
+        <text class="stat-value serif">{{stats.photos}}</text>
+        <text class="stat-label">张照片</text>
+      </view>
+      <view class="stat" bindtap="goNotes">
+        <view class="stat-icon">💌</view>
+        <text class="stat-value serif">{{stats.notes}}</text>
+        <text class="stat-label">条留言</text>
+      </view>
+      <view class="stat" bindtap="goTodos">
+        <view class="stat-icon">🌷</view>
+        <text class="stat-value serif">{{stats.todosDone}}/{{stats.todos}}</text>
+        <text class="stat-label">清单完成</text>
+      </view>
+      <view class="stat" bindtap="goDates">
+        <view class="stat-icon">📅</view>
+        <text class="stat-value serif">{{stats.dates}}</text>
+        <text class="stat-label">个日子</text>
+      </view>
+    </view>
+
+    <view class="section-head">
+      <view>
+        <view class="section-title">最近的回忆</view>
+        <view class="section-sub">照片会替我们记住那些瞬间</view>
+      </view>
+      <text class="link-more" bindtap="goAlbum">全部相册</text>
+    </view>
+
+    <scroll-view wx:if="{{photos.length}}" class="photo-strip" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="photo-tile" wx:for="{{photos}}" wx:key="id" data-index="{{index}}" bindtap="previewPhoto">
+        <image src="{{item.url}}" mode="aspectFill" lazy-load />
+        <view class="photo-date" wx:if="{{item.shortDate}}">{{item.shortDate}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="card empty" wx:else>
+      <text class="big">🌷</text>
+      <text class="title">相册还是空的</text>
+      <text class="desc">上传第一张合照，让这里热闹起来。</text>
+      <button class="btn btn-primary btn-sm retry" bindtap="goAlbum">去添加照片</button>
+    </view>
+
+    <view class="section-head">
+      <view>
+        <view class="section-title">最近心事</view>
+        <view class="section-sub">每天一点小小的分享</view>
+      </view>
+      <text class="link-more" bindtap="goNotes">去留言</text>
+    </view>
+
+    <view class="note-list" wx:if="{{notes.length}}">
+      <view class="note-card card-soft" wx:for="{{notes}}" wx:key="id" bindtap="goNotes">
+        <view class="avatar avatar-sm">
+          <image wx:if="{{item.avatarUrl}}" src="{{item.avatarUrl}}" mode="aspectFill" />
+          <text wx:else>{{item.avatar || '🐰'}}</text>
+        </view>
+        <view class="note-body">
+          <view class="note-head">
+            <text class="note-name">{{item.nickname}}</text>
+            <text class="note-time">{{item.time}}</text>
+          </view>
+          <view class="note-content"><text class="note-mood">{{item.mood}}</text>{{item.content}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card empty" wx:else>
+      <text class="big">💌</text>
+      <text class="title">还没有留言</text>
+      <text class="desc">今天的心情，说给 TA 听。</text>
+      <button class="btn btn-primary btn-sm retry" bindtap="goNotes">写第一条</button>
+    </view>
+
+    <view class="section-head">
+      <view>
+        <view class="section-title">要一起做的事</view>
+        <view class="section-sub">
+          {{stats.todos ? '已经完成 ' + stats.todosDone + ' 件，还差 ' + (stats.todos - stats.todosDone) + ' 件' : '列一张只属于我们的愿望清单'}}
+        </view>
+      </view>
+      <text class="link-more" bindtap="goTodos">查看清单</text>
+    </view>
+
+    <view class="todo-panel card">
+      <view class="todo-top">
+        <view class="todo-ring">
+          <text class="todo-pct">{{todoPct}}%</text>
+        </view>
+        <view class="grow">
+          <view class="todo-title">
+            {{stats.todos ? '一起完成的第 ' + stats.todosDone + ' 件事' : '还没有想做的事'}}
+          </view>
+          <view class="todo-sub">
+            {{stats.todos ? '还有 ' + (stats.todos - stats.todosDone) + ' 件小事在等着我们' : '想一起看的电影、想去的城市、想吃的店…'}}
+          </view>
+        </view>
+      </view>
+
+      <view class="progress">
+        <view class="progress-bar" style="width: {{todoPct}}%"></view>
+      </view>
+
+      <view class="todo-list" wx:if="{{todos.length}}">
+        <view class="todo-item" wx:for="{{todos}}" wx:key="id">
+          <view class="todo-check" data-id="{{item.id}}" catchtap="toggleTodo"></view>
+          <text class="todo-text">{{item.content}}</text>
+        </view>
+      </view>
+
+      <view class="todo-add">
+        <view class="todo-input-wrap">
+          <input class="input todo-input" value="{{todoInput}}" maxlength="120" placeholder="例如：一起去看一次海" placeholder-style="font-size:27rpx;line-height:72rpx;" bindinput="onTodoInput" confirm-type="done" bindconfirm="addTodo" />
+        </view>
+        <button class="btn btn-primary btn-sm" bindtap="addTodo">加入</button>
+      </view>
+    </view>
+
+    <view class="page-foot">{{footText}}</view>
+  </block>
+</view>

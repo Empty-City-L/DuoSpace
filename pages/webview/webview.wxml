@@ -1,0 +1,9 @@
+<web-view wx:if="{{url}}" src="{{url}}"></web-view>
+
+<view class="screen" wx:else>
+  <view class="card empty error-card">
+    <text class="big">🥀</text>
+    <text class="title">{{error || '页面地址不正确'}}</text>
+    <text class="desc">只能打开恋语轻记自己的页面。</text>
+  </view>
+</view>

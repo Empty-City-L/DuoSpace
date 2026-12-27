@@ -1,0 +1,134 @@
+<app-scene />
+
+<view class="screen notes screen-tab" style="padding-top: {{statusBarHeight + 8}}px;">
+  <view class="top-scrim" style="height: {{statusBarHeight + 8}}px; opacity: {{topScrim}};"></view>
+  <view class="loading" wx:if="{{loading}}">
+    <text class="boot-heart">💌</text>
+    <view>正在打开心里话…</view>
+  </view>
+
+  <view class="card empty error-card" wx:elif="{{error}}">
+    <text class="big">🥀</text>
+    <text class="title">加载失败</text>
+    <text class="desc">{{error}}</text>
+    <button class="btn btn-ghost btn-sm retry" bindtap="retry">再试一次</button>
+  </view>
+
+  <block wx:else>
+    <view class="guest-bar" wx:if="{{guest}}">
+      <text>这是演示数据，可以先随便逛；登录后才是你们自己的空间。</text>
+      <text class="guest-link" bindtap="goLogin">去登录</text>
+    </view>
+    <view class="notes-head">
+      <view class="grow">
+        <view class="notes-title page-title">心语</view>
+        <view class="notes-sub page-sub">{{notes.length}} 条留言 · 完成 {{doneTodos}}/{{totalTodos}} 件事</view>
+      </view>
+    </view>
+
+    <view class="seg notes-seg">
+      <view class="seg-item {{tab === 'notes' ? 'on' : ''}}" data-tab="notes" bindtap="pickTab">留言</view>
+      <view class="seg-item {{tab === 'todos' ? 'on' : ''}}" data-tab="todos" bindtap="pickTab">清单</view>
+    </view>
+
+    <block wx:if="{{tab === 'notes'}}">
+      <view class="composer card">
+        <view class="composer-head">
+          <text class="composer-title">今天的心情</text>
+          <view class="composer-tools">
+            <text class="draft-state" wx:if="{{draftTime}}">草稿已同步 {{draftTime}}</text>
+            <text class="clear-link" wx:if="{{content}}" bindtap="clearDraft">清空</text>
+          </view>
+        </view>
+
+        <scroll-view class="mood-row" scroll-x enhanced show-scrollbar="{{false}}">
+          <view class="mood {{mood === item ? 'on' : ''}}" wx:for="{{moods}}" wx:key="*this" data-mood="{{item}}" bindtap="pickMood">{{item}}</view>
+        </scroll-view>
+
+        <textarea class="textarea note-input" maxlength="500" value="{{content}}" placeholder="今天发生了什么，想说给 TA 听…" bindinput="onContent" show-confirm-bar="{{false}}" cursor-spacing="30" />
+
+        <view class="composer-foot">
+          <text class="char-count">{{charCount}} / 500</text>
+          <view class="composer-actions">
+            <button class="btn btn-ghost btn-sm" bindtap="manualDraft">存草稿</button>
+            <button class="btn btn-primary btn-sm" id="note-send" disabled="{{savingNote}}" bindtap="sendNote">发送 💗</button>
+          </view>
+        </view>
+      </view>
+
+      <view class="section-head note-section-head">
+        <view>
+          <view class="section-title"><text class="dot"></text>我们的留言</view>
+          <view class="section-sub">写一半也可以存草稿，网页和 App 会同步</view>
+        </view>
+      </view>
+
+      <view class="note-list" wx:if="{{notes.length}}">
+        <view class="note card-soft" wx:for="{{notes}}" wx:key="id" data-id="{{item.id}}" bindlongpress="deleteNote">
+          <view class="avatar avatar-sm">
+            <image wx:if="{{item.avatarUrl}}" src="{{item.avatarUrl}}" mode="aspectFill" />
+            <text wx:else>{{item.avatar || '🐰'}}</text>
+          </view>
+          <view class="note-body">
+            <view class="note-head">
+              <text class="note-name">{{item.nickname}}</text>
+              <text class="note-time">{{item.time}}</text>
+            </view>
+            <view class="note-content"><text class="note-mood">{{item.mood}}</text>{{item.content}}</view>
+          </view>
+        </view>
+        <view class="list-tip">长按留言可以删除</view>
+      </view>
+
+      <view class="card empty" wx:else>
+        <text class="big">💌</text>
+        <text class="title">还没有留言</text>
+        <text class="desc">今天的心情，说给 TA 听。</text>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="todo-card card">
+        <view class="todo-head">
+          <view class="todo-score">
+            <text class="todo-done">{{doneTodos}}</text>
+            <text class="todo-total">/ {{totalTodos}}</text>
+          </view>
+          <view class="grow">
+            <view class="todo-head-title">{{totalTodos ? '一起完成的小事' : '写下想一起做的事'}}</view>
+            <view class="todo-head-sub">
+              {{totalTodos ? '还差 ' + (totalTodos - doneTodos) + ' 件小事' : '想看的电影、想去的城市、想吃的店…'}}
+            </view>
+          </view>
+        </view>
+
+        <view class="progress">
+          <view class="progress-bar" style="width: {{todoPct}}%"></view>
+        </view>
+
+        <view class="todo-add">
+          <view class="todo-input-wrap">
+            <input class="input todo-input" maxlength="120" value="{{todoInput}}" placeholder="例如：一起去看一次海" placeholder-style="font-size:27rpx;line-height:72rpx;" bindinput="onTodoInput" confirm-type="done" bindconfirm="addTodo" />
+          </view>
+          <button class="btn btn-primary btn-sm" disabled="{{savingTodo}}" bindtap="addTodo">加入</button>
+        </view>
+      </view>
+
+      <view class="todo-list" wx:if="{{todos.length}}">
+        <view class="todo-item card-soft {{item.done ? 'done' : ''}}" wx:for="{{todos}}" wx:key="id" data-id="{{item.id}}" bindlongpress="deleteTodo">
+          <view class="todo-check {{item.done ? 'on' : ''}}" data-id="{{item.id}}" catchtap="toggleTodo">
+            <text wx:if="{{item.done}}">✓</text>
+          </view>
+          <view class="todo-text {{item.done ? 'strike' : ''}}">{{item.content}}</view>
+        </view>
+        <view class="list-tip">点圆圈打勾 · 长按可以删除</view>
+      </view>
+
+      <view class="card empty" wx:else>
+        <text class="big">🌷</text>
+        <text class="title">清单还是空的</text>
+        <text class="desc">想一起看的电影、想去的城市、想吃的店…<br />从一件小事开始吧。</text>
+      </view>
+    </block>
+  </block>
+</view>

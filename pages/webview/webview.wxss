@@ -1,0 +1,4 @@
+.error-card {
+  margin-top: 80rpx;
+  padding: 80rpx 34rpx;
+}

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "分享信封",
+  "backgroundColor": "#ffeef5",
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "app-scene": "/components/scene/scene"
+  }
+}

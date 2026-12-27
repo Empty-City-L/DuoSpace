@@ -1,0 +1,85 @@
+<template name="dateCard">
+  <view
+    class="date-card card tone-{{tone}} {{hasPhoto ? 'with-photo' : ''}}"
+    data-id="{{id}}"
+    bindtap="openDate"
+  >
+    <view wx:if="{{hasPhoto}}" class="date-media">
+      <image class="date-bg" src="{{photo}}" mode="aspectFill" />
+      <view class="date-media-shade"></view>
+      <text class="date-media-title">{{title}}</text>
+    </view>
+
+    <view class="date-body">
+      <view class="date-top" wx:if="{{!hasPhoto}}">
+        <text class="date-title">{{title}}</text>
+        <text class="date-emoji">{{emoji}}</text>
+      </view>
+
+      <view class="date-number">
+        <text class="date-n serif {{numCompact ? 'compact' : ''}} {{numToday ? 'today' : ''}}">{{bigValue}}</text>
+        <text class="date-u" wx:if="{{bigUnit}}">{{bigUnit}}</text>
+      </view>
+
+      <view class="date-tags">
+        <text class="date-tag">{{repeatText}}</text>
+        <text class="date-tag date-date">{{dateLabel}}</text>
+      </view>
+
+      <view class="date-foot" wx:if="{{footnote}}">已经 {{footnote}}</view>
+    </view>
+  </view>
+</template>
+
+<app-scene />
+
+<view class="screen dates screen-tab" style="padding-top: {{statusBarHeight + 8}}px;">
+  <view class="top-scrim" style="height: {{statusBarHeight + 8}}px; opacity: {{topScrim}};"></view>
+  <view class="loading" wx:if="{{loading}}">
+    <text class="boot-heart">📅</text>
+    <view>正在翻开日历…</view>
+  </view>
+
+  <view class="card empty error-card" wx:elif="{{error}}">
+    <text class="big">🥀</text>
+    <text class="title">加载失败</text>
+    <text class="desc">{{error}}</text>
+    <button class="btn btn-ghost btn-sm retry" bindtap="retry">再试一次</button>
+  </view>
+
+  <block wx:else>
+    <view class="guest-bar" wx:if="{{guest}}">
+      <text>这是演示数据，可以先随便逛；登录后才是你们自己的空间。</text>
+      <text class="guest-link" bindtap="goLogin">去登录</text>
+    </view>
+    <view class="page-head">
+      <view class="grow">
+        <view class="page-title">我们的纪念日</view>
+        <view class="page-sub">重要的日子，一天都不要忘</view>
+      </view>
+      <view class="header-action" bindtap="addDate">＋ 添加日子</view>
+    </view>
+
+    <view class="dates-meta" wx:if="{{total}}">
+      {{total}} 个纪念日 · 在一起第 {{daysTogether + 1}} 天
+    </view>
+
+    <view class="date-columns" wx:if="{{grid.length}}">
+      <view class="date-col">
+        <template is="dateCard" wx:for="{{gridLeft}}" wx:key="id" data="{{...item}}" />
+      </view>
+      <view class="date-col">
+        <template is="dateCard" wx:for="{{gridRight}}" wx:key="id" data="{{...item}}" />
+      </view>
+    </view>
+
+    <view class="card empty" wx:else>
+      <text class="big">🎂</text>
+      <text class="title">还没有纪念日</text>
+      <text class="desc">生日、第一次见面、在一起的周年……<br />每一次倒计时，都是一次心动。</text>
+      <button class="btn btn-primary btn-sm retry" bindtap="addDate">添加第一个纪念日</button>
+    </view>
+
+    <view class="date-tip">周年会在每年自动重来 · 2 月 29 日在平年按 2 月 28 日算</view>
+  </block>
+</view>

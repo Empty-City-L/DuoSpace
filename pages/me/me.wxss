@@ -1,0 +1,375 @@
+.me {
+  padding-top: 6rpx;
+  padding-left: 30rpx;
+  padding-right: 30rpx;
+}
+
+.me-head {
+  padding: 6rpx 4rpx 22rpx;
+}
+
+.error-card {
+  margin-top: 60rpx;
+  padding: 70rpx 34rpx;
+}
+
+.retry {
+  margin-top: 22rpx;
+}
+
+.avatar-xl {
+  width: 128rpx;
+  height: 128rpx;
+  font-size: 58rpx;
+}
+
+/* ---------------------------------------------------------- 资料卡 */
+.profile-card {
+  padding: 30rpx;
+  background:
+    radial-gradient(120% 90% at 14% 0%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.44), rgba(255, 233, 242, 0.3) 64%, rgba(255, 246, 251, 0.36));
+}
+
+.profile-main {
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+}
+
+.profile-name {
+  font-size: 37rpx;
+  font-weight: 600;
+}
+
+.profile-user {
+  margin-top: 4rpx;
+  color: var(--muted);
+  font-size: 21rpx;
+  letter-spacing: 0.04em;
+}
+
+.profile-pair {
+  margin-top: 8rpx;
+  color: var(--rose-deep);
+  font-size: 22rpx;
+}
+
+.edit-pill {
+  flex: none;
+  padding: 10rpx 22rpx;
+  border-radius: 999rpx;
+  color: var(--rose-deep);
+  font-size: 22rpx;
+  background: rgba(255, 255, 255, 0.76);
+  border: 2rpx solid var(--rose-soft);
+}
+
+.profile-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-top: 26rpx;
+  padding-top: 22rpx;
+  border-top: 2rpx solid rgba(255, 255, 255, 0.86);
+}
+
+.profile-space {
+  color: var(--muted);
+  font-size: 20rpx;
+  letter-spacing: 0.1em;
+}
+
+.profile-days {
+  display: flex;
+  align-items: baseline;
+  gap: 6rpx;
+}
+
+.p-days {
+  color: var(--rose-deep);
+  font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+  font-size: 52rpx;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.p-unit {
+  color: var(--muted);
+  font-size: 22rpx;
+}
+
+/* ---------------------------------------------------------- 邀请码 */
+.invite-card {
+  margin-top: 20rpx;
+  padding: 28rpx;
+}
+
+.invite-label {
+  color: var(--muted);
+  font-size: 21rpx;
+  letter-spacing: 0.12em;
+}
+
+.invite-code {
+  margin-top: 8rpx;
+  color: var(--rose-deep);
+  font-size: 54rpx;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  font-variant-numeric: tabular-nums;
+}
+
+.invite-hint {
+  margin-top: 8rpx;
+  color: var(--muted);
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.invite-actions {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 20rpx;
+}
+
+.invite-actions .btn {
+  flex: 1;
+}
+
+/* ---------------------------------------------------------- 存储 */
+.storage {
+  margin-top: 20rpx;
+  padding: 26rpx 28rpx;
+}
+
+.storage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.storage-value {
+  color: var(--muted);
+  font-size: 21rpx;
+  font-weight: 400;
+}
+
+.storage-track {
+  height: 10rpx;
+  margin: 18rpx 0 12rpx;
+  overflow: hidden;
+  border-radius: 999rpx;
+  background: #ffe3ee;
+}
+
+.storage-bar {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #ffa4c0, #ef3d74);
+}
+
+.storage-hint {
+  color: var(--muted-2);
+  font-size: 20rpx;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------- 菜单 */
+.menu {
+  margin-top: 20rpx;
+  padding: 4rpx 24rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 24rpx 2rpx;
+}
+
+.menu-item + .menu-item {
+  border-top: 2rpx solid rgba(255, 255, 255, 0.78);
+}
+
+.menu-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 22rpx;
+  font-size: 32rpx;
+  background: linear-gradient(140deg, #ffe6ef, #fff3f7);
+  border: 2rpx solid rgba(255, 255, 255, 0.9);
+}
+
+.menu-title {
+  color: var(--ink);
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.menu-desc {
+  margin-top: 4rpx;
+  color: var(--muted);
+  font-size: 21rpx;
+}
+
+.menu-arrow {
+  flex: none;
+  color: var(--muted-2);
+  font-size: 36rpx;
+  line-height: 1;
+}
+
+.logout {
+  margin-top: 22rpx;
+  padding: 26rpx;
+  text-align: center;
+  color: #c94b62;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.me-foot {
+  padding: 34rpx 10rpx 14rpx;
+  text-align: center;
+  color: var(--muted-2);
+  font-size: 20rpx;
+  letter-spacing: 0.04em;
+}
+
+/* ---------------------------------------------------------- 编辑资料 */
+.avatar-editor {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.avatar-editor-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12rpx;
+}
+
+.avatar-tip {
+  color: var(--muted);
+  font-size: 22rpx;
+}
+
+.emoji-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+}
+
+.emoji-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 74rpx;
+  height: 74rpx;
+  border-radius: 20rpx;
+  font-size: 34rpx;
+  background: rgba(255, 255, 255, 0.7);
+  border: 2rpx solid rgba(255, 255, 255, 0.95);
+}
+
+.emoji-item.on {
+  background: linear-gradient(140deg, #ffe0ea, #fff2f6);
+  border-color: var(--rose-soft);
+  box-shadow: 0 10rpx 20rpx -14rpx rgba(239, 61, 116, 0.7);
+}
+
+/* ---------------------------------------------------------- 空间 / 邀请页 */
+.picker-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 82rpx;
+}
+
+.picker-arrow {
+  color: var(--muted-2);
+}
+
+.sheet-hint {
+  margin: 4rpx 6rpx 22rpx;
+  color: var(--muted);
+  font-size: 21rpx;
+  line-height: 1.6;
+}
+
+.welcome-message {
+  min-height: 170rpx;
+}
+
+.welcome-actions {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 14rpx;
+}
+
+.welcome-actions .btn {
+  flex: 1;
+}
+
+.loading.mini {
+  padding: 60rpx 0;
+}
+
+/* 外观背景选择 */
+.theme-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.theme-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  width: calc((100% - 32rpx) / 3);
+  padding: 10rpx;
+  border: 2rpx solid transparent;
+  border-radius: 24rpx;
+}
+
+.theme-item.on {
+  border-color: var(--rose-soft);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.theme-swatch {
+  width: 100%;
+  height: 116rpx;
+  border-radius: 20rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.8);
+}
+
+.theme-name {
+  color: var(--ink-soft);
+  font-size: 21rpx;
+}
+
+.theme-item.on .theme-name {
+  color: var(--rose-deep);
+  font-weight: 600;
+}
+
+.theme-hint {
+  margin-top: 20rpx;
+  color: var(--muted);
+  font-size: 21rpx;
+  line-height: 1.7;
+}

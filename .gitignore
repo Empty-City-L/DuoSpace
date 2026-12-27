@@ -1,0 +1,18 @@
+project.private.config.json
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+# Signed packages and signing material
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+keystore.properties
+keystore/
+release/
+.env*
+

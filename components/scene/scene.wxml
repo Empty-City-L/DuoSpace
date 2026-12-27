@@ -1,0 +1,12 @@
+<view class="scene preset-{{preset}}">
+  <view class="blob blob-rose"></view>
+  <view class="blob blob-lilac"></view>
+  <view class="blob blob-peach"></view>
+  <view class="blob blob-sky"></view>
+  <view class="bokeh bokeh-a"></view>
+  <view class="bokeh bokeh-b"></view>
+  <view class="bokeh bokeh-c"></view>
+  <view class="dots"></view>
+  <view class="wash"></view>
+  <view class="grain"></view>
+</view>

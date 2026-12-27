@@ -1,0 +1,95 @@
+<app-scene />
+
+<view class="screen album screen-tab" style="padding-top: {{statusBarHeight + 8}}px;">
+  <view class="top-scrim" style="height: {{statusBarHeight + 8}}px; opacity: {{topScrim}};"></view>
+  <view class="loading" wx:if="{{loading}}">
+    <text class="boot-heart">📷</text>
+    <view>正在整理照片…</view>
+  </view>
+
+  <view class="card empty error-card" wx:elif="{{error}}">
+    <text class="big">🥀</text>
+    <text class="title">加载失败</text>
+    <text class="desc">{{error}}</text>
+    <button class="btn btn-ghost btn-sm retry" bindtap="retry">再试一次</button>
+  </view>
+
+  <block wx:else>
+    <view class="guest-bar" wx:if="{{guest}}">
+      <text>这是演示数据，可以先随便逛；登录后才是你们自己的空间。</text>
+      <text class="guest-link" bindtap="goLogin">去登录</text>
+    </view>
+    <view class="album-head">
+      <view class="grow">
+        <view class="album-title page-title">我们的相册</view>
+        <view class="album-sub page-sub">{{photos.length}} 张照片<text wx:if="{{storageText}}"> · 已用 {{storageText}}</text></view>
+      </view>
+      <view class="upload-pill" bindtap="openPicker">＋ 上传</view>
+    </view>
+
+    <scroll-view class="filters" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="chip {{filter === 'all' ? 'on' : ''}}" data-key="all" bindtap="setFilter">全部 {{photos.length}}</view>
+      <view class="chip {{filter === item.key ? 'on' : ''}}" wx:for="{{albums}}" wx:key="key" data-key="{{item.key}}" bindtap="setFilter">
+        {{item.name}} {{item.count}}
+      </view>
+    </scroll-view>
+
+    <view class="grid" wx:if="{{filtered.length}}">
+      <view class="cell" wx:for="{{filtered}}" wx:key="id" data-index="{{index}}" bindtap="preview" bindlongpress="onLongPress">
+        <image src="{{item.url}}" mode="aspectFill" lazy-load />
+        <view class="cell-date" wx:if="{{item.shortDate}}">{{item.shortDate}}</view>
+        <view class="cell-badge" wx:if="{{item.source === 'date'}}">纪念日</view>
+      </view>
+    </view>
+
+    <view class="card empty" wx:else>
+      <text class="big">🌷</text>
+      <text class="title">{{filter === 'all' ? '相册还是空的' : '这个相册还没有照片'}}</text>
+      <text class="desc">上传第一张合照，让这里热闹起来。</text>
+      <button class="btn btn-primary btn-sm retry" bindtap="openPicker">去添加照片</button>
+    </view>
+
+    <view class="album-tip">长按照片可以删除 · 图片会在网页和 App 同步</view>
+  </block>
+
+  <view class="mask" wx:if="{{sheetOpen}}" bindtap="closeSheet"></view>
+  <view class="sheet" wx:if="{{sheetOpen}}">
+    <view class="sheet-head">
+      <view class="sheet-title">上传照片</view>
+      <view class="sheet-close" bindtap="closeSheet">✕</view>
+    </view>
+
+    <scroll-view class="picked-strip" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="picked" wx:for="{{files}}" wx:key="*this">
+        <image src="{{item}}" mode="aspectFill" />
+        <view class="picked-x" data-index="{{index}}" catchtap="removeFile">✕</view>
+      </view>
+    </scroll-view>
+
+    <view class="form-row">
+      <text class="form-label">放进相册</text>
+      <picker mode="selector" range="{{albumOptions}}" range-key="name" value="{{albumIndex}}" bindchange="onAlbumChange">
+        <view class="picker-value">{{albumName}} <text class="arrow">▾</text></view>
+      </picker>
+    </view>
+
+    <view class="form-row">
+      <text class="form-label">拍摄日期</text>
+      <picker mode="date" value="{{takenOn}}" bindchange="onTakenOn">
+        <view class="picker-value">{{takenOn}} <text class="arrow">▾</text></view>
+      </picker>
+    </view>
+
+    <view class="field sheet-field">
+      <text class="field-label">配一句话（可选）</text>
+      <input class="input" maxlength="120" value="{{caption}}" placeholder="那天的风很温柔" placeholder-style="font-size:27rpx;line-height:88rpx;" bindinput="onCaption" />
+    </view>
+
+    <view class="upload-hint">单张不超过 9MB；上传后网页和 App 会同步看到。</view>
+
+    <button class="btn btn-primary btn-block upload-btn" disabled="{{uploading}}" bindtap="upload">
+      <text wx:if="{{uploading}}">{{progressText || '准备上传…'}}</text>
+      <text wx:else>上传 {{files.length}} 张照片</text>
+    </button>
+  </view>
+</view>

@@ -1,0 +1,111 @@
+<app-scene />
+
+<view class="auth-screen" style="padding-top: {{topPad}}px;">
+  <view class="auth-inner">
+    <view class="brand">
+      <view class="badge">💗 恋语轻记 · 双人空间</view>
+      <view class="title">只属于我们的</view>
+      <view class="title em">小宇宙</view>
+      <view class="lede">在一起的第几天、看过的每一场日落、没说出口的小情绪，和最想一起完成的 100 件小事 —— 都收在这里。</view>
+      <view class="feature-row">
+        <text class="feat" wx:for="{{brandFeatures}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="panel card">
+      <view class="seg" wx:if="{{mode !== 'twofactor'}}">
+        <view class="seg-item {{mode === 'login' ? 'on' : ''}}" data-mode="login" bindtap="switchMode">登录</view>
+        <view class="seg-item {{mode === 'create' ? 'on' : ''}}" wx:if="{{!closed}}" data-mode="create" bindtap="switchMode">创建</view>
+        <view class="seg-item {{mode === 'join' ? 'on' : ''}}" data-mode="join" bindtap="switchMode">加入 TA</view>
+      </view>
+
+      <view class="panel-head">
+        <view class="panel-title">{{panelTitle}}</view>
+        <view class="panel-sub">{{panelSub}}</view>
+      </view>
+
+      <view class="auth-error" wx:if="{{error}}">{{error}}</view>
+
+      <block wx:if="{{mode === 'twofactor'}}">
+        <view class="field">
+          <text class="field-label">动态验证码</text>
+          <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input code-input" type="number" maxlength="6" value="{{code}}" placeholder="000000" bindinput="onCode" confirm-type="done" bindconfirm="submit" />
+        </view>
+        <view class="hint">打开验证器 App，输入给 <text class="hint-strong">{{twoFactorUser}}</text> 的 6 位动态码，每 30 秒更新。</view>
+        <button class="btn btn-primary btn-block submit" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">{{submitText}}</button>
+        <view class="back-line" bindtap="cancelTwoFactor">← 返回登录</view>
+      </block>
+
+      <block wx:else>
+        <block wx:if="{{mode === 'join'}}">
+          <view class="field">
+            <text class="field-label">邀请码</text>
+            <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input code-input" data-field="inviteCode" maxlength="6" value="{{form.inviteCode}}" placeholder="6 位字母数字" bindinput="onInput" />
+          </view>
+          <view class="field">
+            <text class="field-label">你的昵称</text>
+            <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" data-field="nickname" maxlength="16" value="{{form.nickname}}" placeholder="TA 怎么叫你" bindinput="onInput" />
+          </view>
+        </block>
+
+        <block wx:if="{{mode === 'create'}}">
+          <view class="field">
+            <text class="field-label">你的昵称</text>
+            <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" data-field="nickname" maxlength="16" value="{{form.nickname}}" placeholder="TA 怎么叫你" bindinput="onInput" />
+          </view>
+        </block>
+
+        <view class="field">
+          <text class="field-label">用户名</text>
+          <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" data-field="username" maxlength="24" value="{{form.username}}" placeholder="登录用，2-24 位" bindinput="onInput" />
+        </view>
+
+        <view class="field">
+          <text class="field-label">密码</text>
+          <view class="password-wrap">
+            <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input password-input" password="{{!showPassword}}" data-field="password" maxlength="64" value="{{form.password}}" placeholder="{{mode === 'login' ? '你的密码' : '至少 6 位'}}" bindinput="onInput" />
+            <text class="pw-eye" bindtap="togglePassword">{{showPassword ? '🙈' : '👁'}}</text>
+          </view>
+        </view>
+
+        <block wx:if="{{mode === 'create'}}">
+          <view class="field">
+            <text class="field-label">空间名字</text>
+            <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" data-field="spaceName" maxlength="30" value="{{form.spaceName}}" placeholder="例如：小满与阿柚的秘密基地" bindinput="onInput" />
+          </view>
+
+          <view class="field">
+            <text class="field-label">我们在一起的日子</text>
+            <picker mode="date" value="{{form.startDate}}" end="{{today}}" bindchange="onStartDate">
+              <view class="input picker-value">
+                <text>{{form.startDate}}</text>
+                <text class="picker-arrow">▾</text>
+              </view>
+            </picker>
+          </view>
+
+          <view class="field" wx:if="{{requiresSiteCode}}">
+            <text class="field-label">站点创建码</text>
+            <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" data-field="siteCode" maxlength="20" value="{{form.siteCode}}" placeholder="向站长要 8 位创建码" bindinput="onInput" />
+          </view>
+          <view class="hint" wx:if="{{requiresSiteCode}}">创建新空间需要站长提供的创建码；如果只是加入 TA，请用「加入 TA」。</view>
+        </block>
+
+        <button class="btn btn-primary btn-block submit" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">{{submitText}}</button>
+
+        <view class="auth-hint">
+          <block wx:if="{{mode === 'login'}}">换设备时也在这里登录，回忆都还在。</block>
+          <block wx:if="{{mode === 'join'}}">邀请码在 TA 的「我的」页里，找不到就让 TA 发给你。</block>
+          <block wx:if="{{mode === 'create'}}">创建后会生成 6 位邀请码，发给 TA 就能住进来。</block>
+        </view>
+
+        <view class="auth-hint closed-hint" wx:if="{{closed && mode !== 'create'}}">
+          站点暂未开放创建新空间，有 TA 的邀请码可以直接加入。
+        </view>
+      </block>
+    </view>
+
+    <view class="auth-later" bindtap="browseDemo">先看看演示数据</view>
+    <view class="auth-foot">恋语轻记 · 只属于你们的私密空间</view>
+  </view>
+</view>

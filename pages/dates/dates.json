@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "纪念日",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#ffeef5",
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "app-scene": "/components/scene/scene"
+  },
+  "navigationStyle": "custom"
+}

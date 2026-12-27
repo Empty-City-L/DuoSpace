@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "账号安全",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#ffeef5",
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "app-scene": "/components/scene/scene"
+  }
+}

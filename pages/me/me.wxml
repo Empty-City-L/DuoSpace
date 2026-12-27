@@ -1,0 +1,245 @@
+<app-scene id="app-scene" />
+
+<view class="screen me screen-tab" style="padding-top: {{statusBarHeight + 8}}px;">
+  <view class="top-scrim" style="height: {{statusBarHeight + 8}}px; opacity: {{topScrim}};"></view>
+  <view class="loading" wx:if="{{loading}}">
+    <text class="boot-heart">💗</text>
+    <view>正在打开你的资料…</view>
+  </view>
+
+  <view class="card empty error-card" wx:elif="{{error}}">
+    <text class="big">🥀</text>
+    <text class="title">加载失败</text>
+    <text class="desc">{{error}}</text>
+    <button class="btn btn-ghost btn-sm retry" bindtap="retry">再试一次</button>
+  </view>
+
+  <block wx:else>
+    <view class="guest-bar" wx:if="{{guest}}">
+      <text>这是演示数据，可以先随便逛；登录后才是你们自己的空间。</text>
+      <text class="guest-link" bindtap="goLogin">去登录</text>
+    </view>
+    <view class="me-head">
+      <view class="page-title">我的</view>
+      <view class="page-sub">资料、空间和我们的安全设置</view>
+    </view>
+
+    <view class="profile-card card">
+      <view class="profile-main">
+        <view class="avatar avatar-xl" bindtap="openProfile">
+          <image wx:if="{{userAvatar}}" src="{{userAvatar}}" mode="aspectFill" />
+          <text wx:else>{{user.avatar || '🐰'}}</text>
+        </view>
+        <view class="grow">
+          <view class="profile-name">{{user.nickname}}</view>
+          <view class="profile-user">@{{user.username}}</view>
+          <view class="profile-pair">
+            {{partner ? '和 ' + partner.nickname + ' 在一起' : '还在等 TA 来'}}
+          </view>
+        </view>
+        <view class="edit-pill" bindtap="openProfile">编辑</view>
+      </view>
+
+      <view class="profile-foot">
+        <view class="profile-space">{{space.name}} · SINCE {{since}}</view>
+        <view class="profile-days">
+          <text class="p-days">{{days}}</text>
+          <text class="p-unit">天</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="invite-card card">
+      <view class="invite-label">我们的邀请码</view>
+      <view class="invite-code">{{inviteCode}}</view>
+      <view class="invite-hint">
+        {{partner ? 'TA 已经住进来啦，这里只属于你们两个人' : '把邀请码发给 TA，一起住进同一个空间'}}
+      </view>
+      <view class="invite-actions">
+        <button class="btn btn-ghost btn-sm" bindtap="copyInvite">复制邀请</button>
+        <button class="btn btn-primary btn-sm" open-type="share">邀请 TA</button>
+      </view>
+    </view>
+
+    <view class="storage card">
+      <view class="storage-head">
+        <text>存储空间</text>
+        <text class="storage-value">{{storageText}}</text>
+      </view>
+      <view class="storage-track">
+        <view class="storage-bar" style="width: {{storagePct}}%"></view>
+      </view>
+      <view class="storage-hint">相册、纪念日照片和头像共用这个额度，额度由站长在后台调整。</view>
+    </view>
+
+    <view class="menu card">
+      <view class="menu-item" bindtap="goLetters">
+        <text class="menu-icon">💌</text>
+        <view class="grow">
+          <view class="menu-title">分享信封</view>
+          <view class="menu-desc">写一封信，生成专属拆信链接</view>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+
+      <view class="menu-item" bindtap="openWelcome">
+        <text class="menu-icon">💗</text>
+        <view class="grow">
+          <view class="menu-title">专属邀请页</view>
+          <view class="menu-desc">给 TA 的一句欢迎语和专属页面</view>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+
+      <view class="menu-item" bindtap="openTheme">
+        <text class="menu-icon">🎨</text>
+        <view class="grow">
+          <view class="menu-title">外观背景</view>
+          <view class="menu-desc">当前：{{bgPresetName}} · 和 App 一样可切换</view>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+
+      <view class="menu-item" bindtap="openSpace">
+        <text class="menu-icon">🏠</text>
+        <view class="grow">
+          <view class="menu-title">空间设置</view>
+          <view class="menu-desc">空间名字、在一起的日子</view>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+
+      <view class="menu-item" bindtap="goSecurity">
+        <text class="menu-icon">🔐</text>
+        <view class="grow">
+          <view class="menu-title">账号安全</view>
+          <view class="menu-desc">{{twoFactorEnabled ? '已开启两步验证' : '修改密码、两步验证'}}</view>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+
+      <view class="menu-item" bindtap="about">
+        <text class="menu-icon">✨</text>
+        <view class="grow">
+          <view class="menu-title">关于恋语轻记</view>
+          <view class="menu-desc">版本 {{version}}</view>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="logout card" bindtap="logout">退出登录</view>
+    <view class="me-foot">恋语轻记 v{{version}} · 数据只属于我们</view>
+  </block>
+
+  <!-- 编辑资料 -->
+  <view class="mask" wx:if="{{profileOpen}}" bindtap="closeProfile"></view>
+  <view class="sheet" wx:if="{{profileOpen}}">
+    <view class="sheet-head">
+      <view class="sheet-title">编辑资料</view>
+      <view class="sheet-close" bindtap="closeProfile">✕</view>
+    </view>
+
+    <view class="avatar-editor">
+      <view class="avatar avatar-xl">
+        <image wx:if="{{avatarPreview}}" src="{{avatarPreview}}" mode="aspectFill" />
+        <text wx:else>{{profileForm.avatar}}</text>
+      </view>
+      <view class="avatar-editor-text">
+        <view class="avatar-tip">选一个 emoji，或者上传照片</view>
+        <button class="btn btn-ghost btn-sm" bindtap="chooseAvatarPhoto">上传照片</button>
+      </view>
+    </view>
+
+    <view class="emoji-grid">
+      <view class="emoji-item {{profileForm.avatar === item && !avatarPreview ? 'on' : ''}}" wx:for="{{emojis}}" wx:key="*this" data-emoji="{{item}}" bindtap="pickAvatarEmoji">{{item}}</view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">昵称</text>
+      <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" maxlength="16" value="{{profileForm.nickname}}" placeholder="TA 怎么叫你" bindinput="onProfileNickname" />
+    </view>
+
+    <button class="btn btn-primary btn-block" loading="{{savingProfile}}" disabled="{{savingProfile}}" bindtap="saveProfile">保存资料</button>
+  </view>
+
+  <!-- 空间设置 -->
+  <view class="mask" wx:if="{{spaceOpen}}" bindtap="closeSpace"></view>
+  <view class="sheet" wx:if="{{spaceOpen}}">
+    <view class="sheet-head">
+      <view class="sheet-title">空间设置</view>
+      <view class="sheet-close" bindtap="closeSpace">✕</view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">空间名字</text>
+      <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" maxlength="30" value="{{spaceForm.name}}" placeholder="我们的小宇宙" bindinput="onSpaceName" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">我们在一起的日子</text>
+      <picker mode="date" value="{{spaceForm.startDate}}" start="1990-01-01" end="{{today}}" bindchange="onSpaceDate">
+        <view class="input picker-value">
+          <text>{{spaceForm.startDate}}</text>
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="sheet-hint">改了在一起的日子，首页天数和纪念日会一起重新计算。</view>
+    <button class="btn btn-primary btn-block" loading="{{savingSpace}}" disabled="{{savingSpace}}" bindtap="saveSpace">保存设置</button>
+  </view>
+
+  <!-- 专属邀请页 -->
+  <view class="mask" wx:if="{{welcomeOpen}}" bindtap="closeWelcome"></view>
+  <view class="sheet" wx:if="{{welcomeOpen}}">
+    <view class="sheet-head">
+      <view class="sheet-title">专属邀请页</view>
+      <view class="sheet-close" bindtap="closeWelcome">✕</view>
+    </view>
+
+    <view class="loading mini" wx:if="{{welcomeLoading}}">正在读取专属页…</view>
+
+    <block wx:else>
+      <view class="field">
+        <text class="field-label">给谁看</text>
+        <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" maxlength="24" value="{{welcome.to}}" placeholder="TA 的名字" data-field="to" bindinput="onWelcomeField" />
+      </view>
+      <view class="field">
+        <text class="field-label">落款</text>
+        <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" maxlength="24" value="{{welcome.from}}" placeholder="你的名字" data-field="from" bindinput="onWelcomeField" />
+      </view>
+      <view class="field">
+        <text class="field-label">标题</text>
+        <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" maxlength="40" value="{{welcome.title}}" placeholder="写给 TA 的一句话" data-field="title" bindinput="onWelcomeField" />
+      </view>
+      <view class="field">
+        <text class="field-label">欢迎语</text>
+        <textarea class="textarea welcome-message" maxlength="600" value="{{welcome.message}}" placeholder="见字如面……" data-field="message" bindinput="onWelcomeField" />
+      </view>
+
+      <button class="btn btn-primary btn-block" loading="{{savingWelcome}}" disabled="{{savingWelcome}}" bindtap="saveWelcome">保存专属页</button>
+
+      <view class="welcome-actions">
+        <button class="btn btn-ghost btn-sm" bindtap="copyWelcomeLink">复制链接</button>
+        <button class="btn btn-ghost btn-sm" bindtap="openWelcomePage">打开预览</button>
+      </view>
+    </block>
+  </view>
+
+  <!-- 外观背景 -->
+  <view class="mask" wx:if="{{themeOpen}}" bindtap="closeTheme"></view>
+  <view class="sheet" wx:if="{{themeOpen}}">
+    <view class="sheet-head">
+      <view class="sheet-title">外观背景</view>
+      <view class="sheet-close" bindtap="closeTheme">✕</view>
+    </view>
+    <view class="theme-grid">
+      <view class="theme-item {{bgPreset === item.key ? 'on' : ''}}" wx:for="{{bgPresets}}" wx:key="key" data-key="{{item.key}}" bindtap="pickBg">
+        <view class="theme-swatch" style="background: {{item.bg}}"></view>
+        <text class="theme-name">{{item.name}}</text>
+      </view>
+    </view>
+    <view class="theme-hint">只换背景，不改照片和文字。其他页面切换时自动生效；「海盐」就是 App 里这套蓝紫背景。</view>
+  </view>
+</view>

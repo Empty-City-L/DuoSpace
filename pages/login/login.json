@@ -1,0 +1,8 @@
+{
+  "navigationStyle": "custom",
+  "backgroundColor": "#ffeef5",
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "app-scene": "/components/scene/scene"
+  }
+}

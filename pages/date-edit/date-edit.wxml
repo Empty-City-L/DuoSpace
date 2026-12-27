@@ -1,0 +1,75 @@
+<app-scene />
+
+<view class="screen editor">
+  <view class="loading" wx:if="{{loading}}">
+    <text class="boot-heart">📅</text>
+    <view>正在打开这个日子…</view>
+  </view>
+
+  <block wx:else>
+    <view class="block card">
+      <view class="chips emoji-row">
+        <view class="emoji-chip {{form.emoji === item ? 'on' : ''}}" wx:for="{{emojis}}" wx:key="*this" data-emoji="{{item}}" bindtap="pickEmoji">{{item}}</view>
+      </view>
+
+      <view class="field">
+        <text class="field-label">名字</text>
+        <input placeholder-style="font-size:27rpx;line-height:88rpx;" class="input" maxlength="40" value="{{form.title}}" placeholder="例如：第一次见面" bindinput="onTitle" />
+      </view>
+
+      <view class="field last-field">
+        <text class="field-label">日期</text>
+        <picker mode="date" value="{{form.date}}" start="1900-01-01" end="2100-12-31" bindchange="onDate">
+          <view class="input picker-value">
+            <text>{{form.date}}</text>
+            <text class="picker-arrow">▾</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="block card">
+      <view class="card-title">怎么计算</view>
+      <view class="seg">
+        <view class="seg-item {{form.countMode === 'countdown' ? 'on' : ''}}" data-mode="countdown" bindtap="pickMode">倒数日</view>
+        <view class="seg-item {{form.countMode === 'elapsed' ? 'on' : ''}}" data-mode="elapsed" bindtap="pickMode">已经过去</view>
+      </view>
+      <view class="preview">{{preview}}</view>
+
+      <view class="field-inline">
+        <text>每年重复</text>
+        <switch checked="{{form.repeat}}" color="#ef3d74" data-field="repeat" bindchange="onSwitch" />
+      </view>
+      <view class="field-inline" wx:if="{{form.countMode === 'elapsed'}}">
+        <text>开始当天算第 1 天</text>
+        <switch checked="{{form.includeStartDay}}" color="#ef3d74" data-field="includeStartDay" bindchange="onSwitch" />
+      </view>
+      <view class="field-inline">
+        <text>显示在首页</text>
+        <switch checked="{{form.showOnHome}}" color="#ef3d74" data-field="showOnHome" bindchange="onSwitch" />
+      </view>
+    </view>
+
+    <view class="block card">
+      <view class="card-title">配一张照片（可选）</view>
+      <view class="photo-picker" wx:if="{{!photo}}" bindtap="choosePhoto">
+        <text class="photo-plus">＋</text>
+        <text class="photo-hint">选择一张照片</text>
+      </view>
+      <view class="photo-preview" wx:else>
+        <image src="{{photo}}" mode="aspectFill" bindtap="previewPhoto" />
+        <view class="photo-remove" catchtap="removePhoto">移除照片</view>
+      </view>
+    </view>
+
+    <view class="error-text" wx:if="{{error}}">{{error}}</view>
+
+    <view class="delete-link" wx:if="{{isEdit}}" bindtap="removeDate">{{deleting ? '正在删除…' : '删除这个纪念日'}}</view>
+
+    <view class="save-bar">
+      <button class="btn btn-primary btn-block save-btn" loading="{{saving}}" disabled="{{saving || deleting}}" bindtap="save">
+        {{isEdit ? '保存修改' : '记下这个日子'}}
+      </button>
+    </view>
+  </block>
+</view>

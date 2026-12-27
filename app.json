@@ -1,0 +1,66 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/album/album",
+    "pages/dates/dates",
+    "pages/notes/notes",
+    "pages/me/me",
+    "pages/login/login",
+    "pages/welcome/welcome",
+    "pages/date-edit/date-edit",
+    "pages/security/security",
+    "pages/letter/letter",
+    "pages/webview/webview"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#fff1f7",
+    "navigationBarTitleText": "恋语轻记",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#ffeef5",
+    "backgroundColorTop": "#fff1f7",
+    "backgroundColorBottom": "#ffeef5",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#a0748c",
+    "selectedColor": "#ef3d74",
+    "backgroundColor": "#fff9fc",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-on.png"
+      },
+      {
+        "pagePath": "pages/album/album",
+        "text": "相册",
+        "iconPath": "images/tab-album.png",
+        "selectedIconPath": "images/tab-album-on.png"
+      },
+      {
+        "pagePath": "pages/dates/dates",
+        "text": "纪念日",
+        "iconPath": "images/tab-date.png",
+        "selectedIconPath": "images/tab-date-on.png"
+      },
+      {
+        "pagePath": "pages/notes/notes",
+        "text": "心语",
+        "iconPath": "images/tab-heart.png",
+        "selectedIconPath": "images/tab-heart-on.png"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我的",
+        "iconPath": "images/tab-me.png",
+        "selectedIconPath": "images/tab-me-on.png"
+      }
+    ],
+    "custom": true
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,47 @@
+<app-scene />
+
+<view class="screen welcome-preview">
+  <view class="loading" wx:if="{{loading}}">
+    <text class="boot-heart">💌</text>
+    <view>正在打开专属页…</view>
+  </view>
+
+  <view class="card empty error-card" wx:elif="{{error}}">
+    <text class="big">🥀</text>
+    <text class="title">{{error}}</text>
+    <button class="btn btn-ghost btn-sm retry" bindtap="retry">再试一次</button>
+  </view>
+
+  <block wx:else>
+    <view class="letter-card card">
+      <view class="welcome-top">
+        <text class="welcome-brand">💗 OUR LITTLE UNIVERSE</text>
+        <text class="welcome-days">{{letter.days}} 天</text>
+      </view>
+
+      <view class="welcome-to">TO <text>{{letter.to}}</text></view>
+      <view class="welcome-title">{{letter.title}}</view>
+      <text class="welcome-message">{{letter.message}}</text>
+
+      <view class="welcome-divider"></view>
+
+      <view class="welcome-meta">
+        <text>{{letter.spaceName}}</text>
+        <text>{{letter.startDate}} 至今</text>
+      </view>
+
+      <view class="welcome-code">
+        <view class="code-copy">
+          <text class="code-label">我们的暗号</text>
+          <text class="code-value">{{letter.inviteCode}}</text>
+        </view>
+        <button class="btn btn-ghost btn-sm" bindtap="copyCode">复制</button>
+      </view>
+
+      <view class="welcome-sign">—— {{letter.from}}</view>
+    </view>
+
+    <button class="btn btn-primary btn-block copy-link" bindtap="copyLink">复制分享链接</button>
+    <view class="welcome-hint">这是小程序内的原生预览；发给 TA 的链接仍会打开网页版拆信页。</view>
+  </block>
+</view>
