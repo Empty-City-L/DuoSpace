@@ -1,0 +1,13 @@
+{
+  "name": "couple-space",
+  "version": "1.0.0",
+  "private": true,
+  "description": "只属于两个人的情侣空间：纪念日、相册、留言、恋爱清单",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

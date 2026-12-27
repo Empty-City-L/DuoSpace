@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>信封 · 小宇宙</title>
+<link rel="stylesheet" href="letters.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="/">← 回小宇宙</a>
+  <h1>信封</h1>
+  <p class="sub">写一封信，生成一条专属链接，发给 TA。对方点开就是拆信。</p>
+</header>
+
+<main>
+  <section class="card" id="editor">
+    <h2>写一封</h2>
+    <div class="styles" id="styles">
+      <button type="button" class="style" data-style="paper"><span class="dot paper"></span>粉色情书</button>
+      <button type="button" class="style" data-style="minimal"><span class="dot minimal"></span>奶油信笺</button>
+      <button type="button" class="style" data-style="night"><span class="dot night"></span>夜空烫金</button>
+      <button type="button" class="style" data-style="rose"><span class="dot rose"></span>玫瑰情书</button>
+      <button type="button" class="style" data-style="cream2"><span class="dot cream2"></span>奶油陶土</button>
+      <button type="button" class="style" data-style="starry"><span class="dot starry"></span>星夜密语</button>
+      <button type="button" class="style" data-style="peach"><span class="dot peach"></span>蜜桃甜心</button>
+      <button type="button" class="style" data-style="strawberry"><span class="dot strawberry"></span>草莓牛奶</button>
+      <button type="button" class="style" data-style="bunny"><span class="dot bunny"></span>小兔信使</button>
+    </div>
+    <label>收件人（显示在信封上，可留空）<input id="toName" maxlength="30" placeholder="小满"></label>
+    <label>标题<input id="title" maxlength="60" placeholder="致我最喜欢的人"></label>
+    <label>正文（换行分段）<textarea id="body" rows="8" maxlength="4000" placeholder="见字如面……"></textarea></label>
+    <label>落款（可留空）<input id="sign" maxlength="30" placeholder="—— 你的小宇宙"></label>
+    <div class="actions">
+      <button class="primary" id="create">生成信封链接</button>
+      <a class="preview" id="preview" target="_blank" rel="noopener" hidden>预览这封信</a>
+    </div>
+    <p class="msg" id="msg"></p>
+  </section>
+
+  <section class="card" id="listCard">
+    <h2>已经寄出的</h2>
+    <p class="empty" id="empty">还没有信封。</p>
+    <ul class="list" id="list"></ul>
+  </section>
+</main>
+
+<script src="letters.js"></script>
+</body>
+</html>

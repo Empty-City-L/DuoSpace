@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>小宇宙 · 后台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css?v=20261022f" />
+  <link rel="stylesheet" href="admin.css?v=20261024a" />
+  <link rel="stylesheet" href="admin-devices.css?v=20261022b" />
+</head>
+<body class="admin-body">
+  <div class="scene" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+  </div>
+
+  <div class="admin-shell">
+    <header class="admin-top">
+      <div class="admin-brand">
+        <span class="brand-logo">💗</span>
+        <div>
+          <h1>小宇宙 · 后台</h1>
+          <p>访问日志 · 上传记录 · 登录记录 · 设备访问 · 信封 · 用户与站点管理</p>
+        </div>
+      </div>
+      <div class="admin-actions">
+        <label class="admin-auto"><input type="checkbox" id="auto-refresh" /> 30s 自动刷新</label>
+        <button class="btn btn-ghost btn-sm" id="refresh">刷新</button>
+        <button class="btn btn-ghost btn-sm" id="logout" hidden>退出后台</button>
+        <a class="btn btn-ghost btn-sm" href="/">回前台</a>
+      </div>
+    </header>
+
+    <section class="admin-gate card" id="gate" hidden>
+      <div id="gate-setup" hidden>
+        <h2 class="admin-gate-title">设置后台密码</h2>
+        <p class="admin-gate-sub">
+          这是独立于前台账号的后台密码，设置后每次进入 <code>/admin</code> 都要输入。<br />
+          忘记的话，删掉服务器上的 <code>data/admin.json</code> 可以重新设置。
+        </p>
+        <form class="admin-login" id="setup-form">
+          <input class="input" type="password" name="password" placeholder="新后台密码（至少 6 位）" minlength="6" required />
+          <input class="input" type="password" name="confirm" placeholder="再输一次" minlength="6" required />
+          <button class="btn btn-primary" type="submit">设置并进入</button>
+        </form>
+        <p class="admin-error" id="setup-error"></p>
+      </div>
+
+      <div id="gate-login" hidden>
+        <h2 class="admin-gate-title">后台登录</h2>
+        <p class="admin-gate-sub">输入后台密码。这个密码和前台账号密码是分开的。</p>
+        <form class="admin-login" id="login-form">
+          <input class="input" type="password" name="password" placeholder="后台密码" required />
+          <button class="btn btn-primary" type="submit">进入后台</button>
+        </form>
+        <p class="admin-error" id="login-error"></p>
+      </div>
+
+      <div id="gate-forbidden" hidden>
+        <h2 class="admin-gate-title">还没有设置后台密码</h2>
+        <p class="admin-gate-sub">
+          请先用第一个注册的账号登录前台，再回到这个页面设置后台密码。
+        </p>
+        <a class="btn btn-primary" href="/">去前台登录</a>
+      </div>
+    </section>
+
+    <main id="dash" hidden>
+      <section class="admin-stats" id="stats"></section>
+
+      <section class="admin-stats ad-device-stats" id="device-stats" hidden>
+        <div class="admin-stat"><b id="device-total">0</b><span>设备总数</span></div>
+        <div class="admin-stat"><b id="device-online">0</b><span>当前在线</span></div>
+        <div class="admin-stat"><b id="device-requests">0</b><span>24h 请求</span></div>
+        <div class="admin-stat"><b id="device-logins">0</b><span>24h 登录</span></div>
+      </section>
+
+      <section class="admin-panel card">
+        <div class="admin-panel-head">
+          <div class="admin-tabs" id="tabs">
+            <button class="admin-tab active" data-tab="access">访问日志</button>
+            <button class="admin-tab" data-tab="uploads">上传日志</button>
+            <button class="admin-tab" data-tab="auth">登录记录</button>
+            <button class="admin-tab" data-tab="devices">设备访问</button>
+            <button class="admin-tab" data-tab="letters">信封</button>
+            <button class="admin-tab" data-tab="users">用户管理</button>
+          </div>
+          <div class="admin-panel-actions">
+            <div class="admin-search" id="search-wrap">
+              <input class="input" id="search-input" placeholder="搜索 IP / 路径 / 用户名" />
+            </div>
+            <span class="admin-count" id="log-count"></span>
+            <button class="btn btn-ghost btn-sm" id="clear-logs">清空当前</button>
+          </div>
+        </div>
+
+        <div class="ad-toolbar" id="device-toolbar" hidden>
+          <div class="ad-filter" id="device-user-filter">
+            <button type="button" class="active" data-device-user="all">全部设备</button>
+          </div>
+          <span class="ad-toolbar-note">型号来自浏览器提示 · 归属地来自 IP 库 · 已隐藏脚本 / 爬虫</span>
+        </div>
+
+        <div class="admin-site-panel" id="site-panel" hidden>
+          <div class="admin-site-head">
+            <div>
+              <h3>注册与安全</h3>
+              <p>控制陌生人能不能新建空间，以及两步验证总开关。</p>
+            </div>
+            <span class="badge gray" id="site-mode-badge">需要创建码</span>
+          </div>
+          <form class="admin-site-form" id="site-form">
+            <label class="field"><span>新空间注册</span>
+              <select class="input" name="mode" id="site-mode">
+                <option value="code">需要站点创建码</option>
+                <option value="closed">关闭创建，只能加入</option>
+                <option value="open">完全开放</option>
+              </select></label>
+            <label class="field"><span>站点创建码</span>
+              <div class="admin-site-code">
+                <input class="input" id="site-code" readonly />
+                <button type="button" class="btn btn-ghost btn-sm" id="site-copy">复制</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="site-rotate">换一个</button>
+              </div></label>
+            <label class="switch-row admin-site-2fa">
+              <input type="checkbox" id="site-2fa" />
+              <span>开启两步验证<small>关闭时所有账号只用密码登录；已绑定的密钥保留，重新开启后继续生效。</small></span>
+            </label>
+            <button class="btn btn-primary btn-sm" type="submit">保存设置</button>
+            <p class="admin-note" id="site-note" style="padding:0;border:0"></p>
+          </form>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead id="log-head"></thead>
+            <tbody id="log-body"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-pager" id="pager" hidden>
+          <button class="btn btn-ghost btn-sm" id="prev-page">上一页</button>
+          <span class="admin-page-info" id="page-info"></span>
+          <button class="btn btn-ghost btn-sm" id="next-page">下一页</button>
+        </div>
+        <p class="admin-note" id="admin-note">只保存在本机数据库</p>
+      </section>
+
+      <footer class="admin-foot" id="admin-foot"></footer>
+    </main>
+  </div>
+
+  <div class="ad-layer" id="device-modal" hidden>
+    <div class="ad-backdrop" data-device-close></div>
+    <div class="ad-modal" role="dialog" aria-modal="true" aria-label="设备操作记录">
+      <button type="button" class="ad-close" data-device-close aria-label="关闭">✕</button>
+      <div id="device-modal-content"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="admin.js?v=20261024c"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+data/
+data-test*/
+*.log
+*.pem
+.env*
+tools/shots/
+tools/.chrome-*/
+tools/.cookies*
+Thumbs.db
+.DS_Store

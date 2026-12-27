@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>设备访问记录 · UI 预览</title>
+  <link rel="stylesheet" href="/public/style.css" />
+  <link rel="stylesheet" href="/public/admin.css" />
+  <link rel="stylesheet" href="/device-records.css" />
+</head>
+<body class="admin-body preview-body">
+  <div class="scene" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+  </div>
+
+  <div class="admin-shell preview-shell">
+    <header class="admin-top preview-top">
+      <div class="admin-brand">
+        <span class="brand-logo">💗</span>
+        <div>
+          <h1>小宇宙 · 后台</h1>
+          <p>设备访问记录 · 本地 UI 预览（Mock 数据，未接后台）</p>
+        </div>
+      </div>
+      <div class="admin-actions">
+        <span class="preview-flag">3 套方案</span>
+        <button class="btn btn-ghost btn-sm" id="reset-preview" type="button">重置预览</button>
+      </div>
+    </header>
+
+    <section class="preview-intro">
+      <div>
+        <h2>设备访问记录</h2>
+        <p>IP、设备类型、型号一眼看清；点开设备，就能看到这台设备做过的每件事。</p>
+      </div>
+      <div class="option-switch" role="tablist" aria-label="界面方案">
+        <button type="button" data-option="a" class="active" role="tab" aria-selected="true">A · 双栏设备台</button>
+        <button type="button" data-option="b" role="tab" aria-selected="false">B · 卡片 + 抽屉</button>
+        <button type="button" data-option="c" role="tab" aria-selected="false">C · 表格 + 弹窗</button>
+      </div>
+    </section>
+
+    <main>
+      <section class="preview-option" data-panel="a">
+        <div class="option-head">
+          <div>
+            <h3>方案 A · 双栏设备台</h3>
+            <p>左边选设备，右边直接看操作时间线。设备多、操作多时最顺手。</p>
+          </div>
+          <span class="option-note">推荐 · 信息密度最高</span>
+        </div>
+
+        <div class="card dv-master">
+          <aside class="dv-rail">
+            <div class="dv-rail-top">
+              <div class="dv-rail-title">
+                <h4>设备</h4>
+                <span class="dv-count" id="dv-count">5</span>
+              </div>
+              <input class="input" id="dv-search" type="search" placeholder="搜索 IP / 型号 / 浏览器" />
+            </div>
+            <div class="dv-filter" id="dv-user-filter">
+              <button type="button" class="active" data-user="all">全部</button>
+              <button type="button" data-user="luo">💗 小罗</button>
+              <button type="button" data-user="yuan">🐻 媛媛</button>
+            </div>
+            <div class="dv-list" id="dv-list"></div>
+            <p class="dv-rail-foot">同名 IP 下也会按型号拆开显示</p>
+          </aside>
+          <div class="dv-detail" id="dv-detail"></div>
+        </div>
+      </section>
+
+      <section class="preview-option" data-panel="b" hidden>
+        <div class="option-head">
+          <div>
+            <h3>方案 B · 卡片 + 抽屉</h3>
+            <p>每台设备一张玻璃卡片，点开右侧抽屉看操作；不离开列表，最适合设备不多的场景。</p>
+          </div>
+          <span class="option-note">最好看 · 设备少时更轻盈</span>
+        </div>
+
+        <div class="dv-b-tools">
+          <div class="dv-filter" id="dv-card-filter">
+            <button type="button" class="active" data-user="all">全部</button>
+            <button type="button" data-user="luo">💗 小罗</button>
+            <button type="button" data-user="yuan">🐻 媛媛</button>
+          </div>
+          <input class="input" id="dv-card-search" type="search" placeholder="搜索 IP / 型号" />
+        </div>
+        <div class="dv-cards" id="dv-cards"></div>
+      </section>
+
+      <section class="preview-option" data-panel="c" hidden>
+        <div class="option-head">
+          <div>
+            <h3>方案 C · 表格 + 弹窗</h3>
+            <p>延续现有后台的表格风格，点一行弹出操作详情。改动最小，最不打扰现在的后台。</p>
+          </div>
+          <span class="option-note">最省改动 · 和现后台最一致</span>
+        </div>
+
+        <div class="admin-stats dv-mini-stats">
+          <div class="admin-stat"><b>5</b><span>设备总数</span></div>
+          <div class="admin-stat"><b>1</b><span>当前在线</span></div>
+          <div class="admin-stat"><b>246</b><span>今日访问</span></div>
+          <div class="admin-stat"><b>2</b><span>今日登录</span></div>
+        </div>
+
+        <div class="admin-panel card">
+          <div class="admin-panel-head">
+            <div class="admin-tabs" id="dv-table-filter">
+              <button type="button" class="admin-tab active" data-user="all">全部设备</button>
+              <button type="button" class="admin-tab" data-user="luo">💗 小罗</button>
+              <button type="button" class="admin-tab" data-user="yuan">🐻 媛媛</button>
+            </div>
+            <div class="admin-panel-actions">
+              <input class="input" id="dv-table-search" type="search" placeholder="搜索 IP / 型号" />
+              <span class="admin-count" id="dv-table-count">5 台设备</span>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table dv-table">
+              <thead>
+                <tr>
+                  <th>设备型号</th>
+                  <th>类型</th>
+                  <th>IP</th>
+                  <th>使用人</th>
+                  <th>最近访问</th>
+                  <th>访问次数</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="dv-table-body"></tbody>
+            </table>
+          </div>
+          <p class="admin-note">点击任意一行查看这台设备的操作记录；同一 IP 下的手机和平板会分别列出。</p>
+        </div>
+      </section>
+    </main>
+
+    <section class="preview-advice">
+      <b>怎么选？</b>
+      <span>A 适合以后设备变多、经常查操作；B 视觉最轻，设备少时最舒服；C 最贴近现有后台，实现成本最低。</span>
+    </section>
+    <p class="preview-foot">本地 UI 预览 · 数据全部是 Mock，没有接后台接口，也不会影响线上。</p>
+  </div>
+
+  <div class="dv-layer" id="dv-drawer-layer" hidden>
+    <div class="dv-backdrop" data-dv-close></div>
+    <aside class="dv-drawer" role="dialog" aria-modal="true" aria-label="设备操作记录">
+      <button type="button" class="dv-close" data-dv-close aria-label="关闭">✕</button>
+      <div id="dv-drawer-content"></div>
+    </aside>
+  </div>
+
+  <div class="dv-layer dv-modal-layer" id="dv-modal-layer" hidden>
+    <div class="dv-backdrop" data-dv-close></div>
+    <div class="dv-modal" role="dialog" aria-modal="true" aria-label="设备操作记录">
+      <button type="button" class="dv-close" data-dv-close aria-label="关闭">✕</button>
+      <div id="dv-modal-content"></div>
+    </div>
+  </div>
+
+  <script src="/device-records.js"></script>
+</body>
+</html>

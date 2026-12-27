@@ -1,0 +1,554 @@
+/* 后台 · 设备访问记录 */
+
+.ad-device-stats {
+  margin-top: 18px;
+}
+
+/* 设备页跟随整页滚动，避免表格内部固定高度把行截断 */
+.admin-table-wrap.ad-devices-mode {
+  max-height: none;
+  overflow: visible;
+}
+
+.admin-table-wrap.ad-devices-mode .admin-table th {
+  position: static;
+}
+
+/* 不依赖 JS 的兜底：设备标签激活时也强制整页滚动 */
+.admin-panel:has(.admin-tab.active[data-tab="devices"]) .admin-table-wrap {
+  max-height: none;
+  overflow: visible;
+}
+
+.admin-panel:has(.admin-tab.active[data-tab="devices"]) .admin-table th {
+  position: static;
+}
+
+.ad-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  border-bottom: 1px solid rgba(255, 143, 176, 0.16);
+}
+
+.ad-toolbar-note {
+  font-size: 10.5px;
+  color: var(--muted-2);
+}
+
+.ad-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ad-filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.42);
+  font-size: 10.5px;
+  color: var(--muted);
+  transition: all 0.18s ease;
+}
+
+.ad-filter button:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.ad-filter button.active {
+  color: var(--rose-deep);
+  background: #fff;
+  border-color: rgba(255, 143, 176, 0.34);
+  box-shadow: 0 5px 10px -8px rgba(239, 61, 116, 0.6);
+}
+
+.ad-filter button img {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ad-table-device {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ad-table-icon {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  font-size: 16px;
+}
+
+.ad-table-model b {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.ad-table-model small {
+  display: block;
+  margin-top: 2px;
+  font-size: 9.5px;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+
+.ad-mobile-meta {
+  display: none;
+}
+
+.ad-ip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.62);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.ad-ip-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.ad-ip-loc {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 9.5px;
+  color: var(--muted-2);
+}
+
+.ad-mobile-loc {
+  color: var(--muted-2);
+}
+
+.ad-loc {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.ad-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.ad-avatar {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+}
+
+.ad-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ad-online-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 5px;
+  border-radius: 50%;
+  background: #4caf50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.12);
+  vertical-align: middle;
+}
+
+.ad-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.ad-layer[hidden] {
+  display: none !important;
+}
+
+.ad-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(60, 25, 45, 0.24);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.ad-modal {
+  position: relative;
+  width: min(720px, 100%);
+  max-height: min(84vh, 760px);
+  overflow: auto;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(255, 205, 226, 0.26), transparent 70%),
+    rgba(255, 250, 252, 0.98);
+  box-shadow: 0 50px 100px -50px rgba(80, 20, 50, 0.6);
+  animation: ad-modal-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes ad-modal-in {
+  from { transform: translateY(10px) scale(0.985); opacity: 0.5; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.ad-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow-sm);
+  font-size: 12px;
+  color: var(--muted);
+  transition: all 0.18s ease;
+}
+
+.ad-close:hover {
+  color: var(--rose-deep);
+  background: #fff;
+}
+
+.ad-loading {
+  padding: 26px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ad-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 38px;
+}
+
+.ad-hero-icon {
+  flex: none;
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background:
+    radial-gradient(120% 100% at 20% 0%, #fff, rgba(255, 255, 255, 0.55) 64%),
+    rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 14px 26px -18px rgba(190, 50, 105, 0.45),
+    inset 0 1px 0 #fff;
+  font-size: 25px;
+}
+
+.ad-detail-title {
+  min-width: 0;
+}
+
+.ad-title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ad-title-line h3 {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ad-name-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 9.5px;
+  color: var(--muted);
+  transition: all 0.18s ease;
+}
+
+.ad-name-btn:hover {
+  color: var(--rose-deep);
+  background: #fff;
+}
+
+.ad-sub {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.ad-name-hint {
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--muted-2);
+}
+
+.ad-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+
+.ad-chips .muted {
+  font-size: 10.5px;
+}
+
+.ad-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 18px;
+}
+
+.ad-metric {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.ad-metric b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ad-metric span {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.ad-timeline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.ad-timeline-head h4 {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.ad-timeline {
+  position: relative;
+  padding-top: 2px;
+}
+
+.ad-timeline::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 12px;
+  bottom: 10px;
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(255, 143, 176, 0.38), rgba(255, 143, 176, 0.04));
+}
+
+.ad-day {
+  position: relative;
+  margin: 12px 0 4px 42px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--muted-2);
+}
+
+.ad-op {
+  position: relative;
+  display: flex;
+  gap: 11px;
+  padding: 7px 0;
+}
+
+.ad-op-icon {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: #fff;
+  box-shadow: 0 8px 16px -14px rgba(160, 40, 80, 0.45);
+  font-size: 14px;
+}
+
+.ad-op-icon.tone-blue { background: linear-gradient(180deg, #f7fbff, #eaf5ff); }
+.ad-op-icon.tone-pink { background: linear-gradient(180deg, #fff9fb, #ffeaf2); }
+.ad-op-icon.tone-amber { background: linear-gradient(180deg, #fffdf5, #fff4dc); }
+.ad-op-icon.tone-purple { background: linear-gradient(180deg, #fcf9ff, #f2eaff); }
+.ad-op-icon.tone-gray { background: linear-gradient(180deg, #fff, #f7f1f4); }
+
+.ad-op-main {
+  flex: 1;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.ad-op-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ad-op-line b {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ad-op-line time {
+  flex: none;
+  font-size: 10px;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.ad-op p {
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ad-op-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.ad-op-path {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 9.5px;
+  color: var(--muted-2);
+}
+
+.ad-modal-note {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 143, 176, 0.24);
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--muted-2);
+}
+
+@media (max-width: 640px) {
+  .ad-layer {
+    padding: 10px;
+  }
+
+  .ad-modal {
+    max-height: 88vh;
+    padding: 20px 16px 24px;
+    border-radius: 20px;
+  }
+
+  .ad-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ad-toolbar {
+    align-items: flex-start;
+  }
+
+  .ad-toolbar-note {
+    display: none;
+  }
+
+  .ad-table-device {
+    min-width: 150px;
+  }
+
+  .ad-col-type,
+  .ad-col-ip,
+  .ad-col-user,
+  .ad-col-requests {
+    display: none;
+  }
+
+  .ad-mobile-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 5px;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .ad-mobile-meta .ad-ip {
+    font-size: 9px;
+  }
+}

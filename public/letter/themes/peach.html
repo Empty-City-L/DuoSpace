@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>甜蜜急件 · 蜜桃甜心</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  color:#7a4030;
+  background:
+    radial-gradient(900px 600px at 85% -5%,#fff 0%,transparent 55%),
+    linear-gradient(180deg,#fff2ef 0%,#ffe4da 100%);
+  overflow-x:hidden;
+}
+/* 漂浮小爱心 */
+#floats{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fh{position:absolute;top:-8vh;font-size:15px;color:#ffb3c1;
+  animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx,4vw),115vh,0) rotate(340deg)}}
+
+/* ---------- 场景 ---------- */
+.scene{position:relative;z-index:1;min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.head{text-align:center;margin-bottom:34px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:5px;color:#ff8f6b;text-transform:uppercase}
+.head h1{font-size:clamp(21px,4.8vw,30px);font-weight:700;color:#e2623f;letter-spacing:2px;margin-top:10px}
+
+/* ---------- 信封 ---------- */
+.envelope{
+  --w:min(84vw,380px);
+  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8-5.2-8-11a4.7 4.7 0 0 1 8-3.2A4.7 4.7 0 0 1 20 10c0 5.8-8 11-8 11z' fill='%23ffffff' fill-opacity='0.35'/%3E%3C/svg%3E");
+  width:var(--w);height:calc(var(--w)*.66);
+  position:relative;cursor:pointer;outline:none;perspective:1000px;
+  filter:drop-shadow(0 24px 30px rgba(255,120,80,.3));
+  animation:wob 3.8s ease-in-out infinite;
+}
+@keyframes wob{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+.envelope.opening{animation:none}
+.env-back{position:absolute;inset:0;z-index:1;
+  background:var(--pattern),linear-gradient(165deg,#ffab94,#f98a6d)}
+.tri{position:absolute;inset:0;z-index:3;filter:drop-shadow(0 1px 0 rgba(255,255,255,.25))}
+.tri-l{clip-path:polygon(0 0,50% 48%,0 100%);
+  background:var(--pattern),linear-gradient(205deg,#ffb49d,#ff9f83)}
+.tri-r{clip-path:polygon(100% 0,50% 48%,100% 100%);
+  background:var(--pattern),linear-gradient(155deg,#ffa387,#f98f70)}
+.tri-b{clip-path:polygon(0 100%,50% 48%,100% 100%);
+  background:var(--pattern),linear-gradient(180deg,#f98a6d,#f4795a)}
+.env-flap{
+  position:absolute;top:0;left:0;width:100%;height:48%;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  background:#fff1ea;
+  transform-origin:50% 0;
+  transition:transform .55s cubic-bezier(.34,1.35,.5,1);
+  z-index:4;
+}
+.env-flap::before{content:"";position:absolute;inset:0;
+  background:var(--pattern),linear-gradient(180deg,#ffab92,#f98a6d);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.opening .env-flap{transform:rotateX(180deg)}
+.flap-back .env-flap{z-index:1}
+.seal{
+  position:absolute;left:50%;top:48%;z-index:6;
+  width:54px;height:54px;border-radius:50%;
+  transform:translate(-50%,-50%) rotate(-8deg);
+  display:grid;place-items:center;
+  font-size:22px;color:#ff7a5c;
+  background:#fff;border:2px dashed #ffb3a0;
+  box-shadow:0 4px 12px rgba(255,140,110,.35);
+  transition:transform .4s cubic-bezier(.5,-.5,.6,1),opacity .4s;
+}
+.opening .seal{transform:translate(-50%,-50%) scale(0) rotate(60deg);opacity:0}
+
+/* ---------- 信纸 ---------- */
+.letter{
+  position:absolute;left:5%;bottom:3%;width:90%;height:94%;
+  z-index:2;background:#fffaf6;border-radius:8px;
+  box-shadow:0 -4px 18px rgba(255,120,80,.18);
+  transition:transform .8s cubic-bezier(.34,1.2,.4,1);
+}
+.letter-up .letter{transform:translateY(-74%);cursor:pointer}
+.letter-preview{height:100%;padding:9% 8%;display:flex;flex-direction:column}
+.lp-dear{font-size:15px;font-weight:700;color:#e2623f}
+.lp-line{height:7px;border-radius:4px;background:#ffe3d6;width:82%;margin:9px 0}
+.lp-line.short{width:46%}
+.chip{margin-top:auto;align-self:center;font-size:12px;font-weight:500;
+  padding:7px 18px;border:2px solid #ffd9c4;border-radius:999px;color:#e2623f;
+  background:#fff;opacity:0;transition:opacity .5s .25s}
+.letter-up .chip{opacity:1}
+
+/* ---------- 提示 ---------- */
+.hint{margin-top:26px;font-size:13px;font-weight:500;letter-spacing:2px;color:#ff8f6b;
+  animation:pulse 2.2s ease-in-out infinite;transition:opacity .4s}
+@keyframes pulse{50%{opacity:.4}}
+.envelope.opening + .hint{opacity:0}
+
+/* ---------- 全文弹层 ---------- */
+.overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;
+  background:rgba(226,98,63,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  opacity:0;pointer-events:none;transition:opacity .45s}
+.overlay.show{opacity:1;pointer-events:auto}
+.paper{width:min(560px,94vw);max-height:min(80vh,780px);overflow-y:auto;
+  background:#fffaf6;border:2px solid #ffd9c4;border-radius:18px;
+  padding:clamp(30px,7vw,54px) clamp(24px,6vw,48px);
+  box-shadow:0 30px 80px rgba(226,98,63,.35);
+  transform:translateY(26px) scale(.96);transition:transform .5s cubic-bezier(.34,1.2,.4,1)}
+.overlay.show .paper{transform:none}
+.paper::-webkit-scrollbar{width:5px}
+.paper::-webkit-scrollbar-thumb{background:#ffd0bc;border-radius:4px}
+.p-date{text-align:center;font-size:12px;font-weight:700;letter-spacing:4px;color:#ff8f6b}
+.p-div{text-align:center;color:#ffb3a0;letter-spacing:8px;margin:8px 0 6px;font-size:13px}
+.paper h2{text-align:center;font-size:24px;color:#e2623f;letter-spacing:2px;
+  margin-bottom:20px;font-weight:700}
+.paper .body{font-family:"Ma Shan Zheng","Noto Sans SC",sans-serif}
+.paper .body p{line-height:2.1;color:#7a4030;font-size:19px;margin:12px 0;text-indent:2em}
+.paper .salut{font-weight:700;text-indent:0;font-size:21px !important}
+.sign{text-align:right;margin-top:24px}
+.sign-name{font-family:"Ma Shan Zheng","Noto Sans SC",sans-serif;font-size:22px;
+  font-weight:400;color:#e2623f;text-indent:0}
+.sign-date{font-size:12px;color:#ff8f6b;text-indent:0;margin-top:4px;letter-spacing:1px}
+.btns{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.btn{font-family:inherit;font-size:13px;font-weight:500;letter-spacing:2px;padding:10px 24px;
+  border-radius:999px;border:2px solid #ff8f6b;background:transparent;color:#e2623f;
+  cursor:pointer;transition:.25s}
+.btn:hover{background:#ff8f6b;color:#fff}
+.btn-solid{background:#ff8f6b;color:#fff}
+.btn-solid:hover{background:#e2623f;border-color:#e2623f}
+.burst{position:fixed;z-index:60;pointer-events:none;font-size:17px}
+@media (max-width:420px){.seal{width:46px;height:46px;font-size:19px}}
+@media (prefers-reduced-motion:reduce){.fh{display:none}.envelope{animation:none}}
+</style>
+</head>
+<body>
+<div id="floats" aria-hidden="true"></div>
+
+<main class="scene">
+  <header class="head">
+    <p class="eyebrow">Sweet Mail Box</p>
+    <h1>叮咚！你有一封甜蜜急件 🍑</h1>
+  </header>
+
+  <div class="envelope" id="env" role="button" tabindex="0" aria-label="点击拆开信封">
+    <div class="env-back"></div>
+
+    <div class="letter" id="letter">
+      <div class="letter-preview">
+        <p class="lp-dear">叮咚！你有一封急件：</p>
+        <i class="lp-line"></i><i class="lp-line"></i><i class="lp-line short"></i>
+        <span class="chip">戳我！拆开急件 ♥</span>
+      </div>
+    </div>
+
+    <div class="tri tri-l"></div>
+    <div class="tri tri-r"></div>
+    <div class="tri tri-b"></div>
+
+    <div class="env-flap"></div>
+    <div class="seal" id="seal">♥</div>
+  </div>
+
+  <p class="hint">戳一下信封 · 有惊喜 →</p>
+</main>
+
+<!-- ✏️ 全文弹层：修改情书内容只需改这一段 -->
+<div class="overlay" id="overlay">
+  <article class="paper">
+    <p class="p-date">今日 · 甜蜜急件</p>
+    <p class="p-div">· ♥ ·</p>
+    <h2>TO MY FAVORITE PERSON</h2>
+    <div class="body">
+      <p class="salut">喂！我最好看的小朋友：</p>
+      <p>急件！急件！急件！（重要的话要说三遍）</p>
+      <p>通知你一个重磅消息：本人今日想你合计 800 次，成功打破昨日纪录（799 次）。经研究决定：不予整改，明天继续。</p>
+      <p>另外郑重声明：你的笑容已构成「甜蜜严重超标」，请立即对我负责！</p>
+      <p>以上内容如有异议……也没有用。反正我喜欢你，比你想象的，多一点点，再多一点点。</p>
+      <div class="sign">
+        <p class="sign-name">—— 你的专属糖果 🍬</p>
+        <p class="sign-date">附：读完记得回信，不许赖账！</p>
+      </div>
+    </div>
+    <div class="btns">
+      <button class="btn" id="closeBtn">收起信纸</button>
+      <button class="btn btn-solid" id="replayBtn">再拆一次</button>
+    </div>
+  </article>
+</div>
+
+<script src="peach.js"></script>
+<script src="/letter/theme-bridge.js"></script>
+</body>
+</html>

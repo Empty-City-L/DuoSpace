@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1024">
+<title>一封信</title>
+<link id="theme" rel="stylesheet" href="/letter/paper.css">
+</head>
+<body data-style="paper">
+<div class="loading" id="loading">正在拆信…</div>
+<div class="error" id="error" hidden></div>
+
+<div class="stage" id="stage" hidden>
+  <div class="envelope" id="env">
+    <div class="letter">
+      <div class="letter-inner" id="letterBody"></div>
+    </div>
+    <div class="env-body"></div>
+    <div class="addr" id="addr">
+      <span class="side to-side"><i>致</i><b id="toName"></b></span>
+      <span class="side from-side"><i>来自</i><b id="fromName"></b></span>
+    </div>
+    <div class="env-flap"></div>
+    <div class="seal" id="seal"><span>启封</span></div>
+  </div>
+</div>
+<div class="hint" id="hint" hidden>轻触信封打开</div>
+<div class="close" id="close" hidden>再点一次，把信收回信封</div>
+
+<script src="/letter/letter.js"></script>
+</body>
+</html>
